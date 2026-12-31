@@ -1,6 +1,6 @@
 # What the port does, and what is known about the game
 
-Version 0.1.0. Addresses are those of the North American disc (BLUS30056, version 1.00). What was tried was tried in short runs on one PC with an Intel Arc B390.
+Version 0.1.1. Addresses are those of the North American disc (BLUS30056, version 1.00). What was tried was tried in short runs on one PC with an Intel Arc B390.
 
 ## What the game is made of
 - 39,676 PowerPC functions and 42 SPU programs, all translated, nothing unsupported. 30 of the SPU programs are raw images without a header, started by the game's own job system: [SPU_JOBS.md](SPU_JOBS.md), `images.txt`.
@@ -22,10 +22,18 @@ Version 0.1.0. Addresses are those of the North American disc (BLUS30056, versio
 - The keyboard has no layout for this game: the names under `[keys]` and `[buttons]` in `user/settings.ini` are the toolkit's, made for another game.
 - Internal resolutions below 100 % would change nothing, so they are not offered.
 - Above 60 frames a second homing missiles turn up to 8 % too slowly, and some bursts of effects start closer together.
-- The first time a new place is seen the picture can stop for a moment, while the graphics driver makes what it needs. `states.inc` holds what was learned so far.
+- On a graphics card without `VK_EXT_graphics_pipeline_library` the picture can stop for a moment the first time a new place is seen. `states.inc` holds what was learned so far.
 - Guns whose number of bullets never goes down do not vibrate.
 - The game's hints keep the names of the buttons when R1/R2 and L1/L2 are swapped.
 - What two copies say to each other is not encrypted.
 
 ## Not tried
 Everything after the gate of the first mission, 120 frames a second on foot, in cars and in fights, long play, aircraft and tanks, two real PCs, a real HDR display, vibration in a real controller, updates and downloadable content, graphics cards of other makers.
+
+## Shaders are read ahead (0.1.1)
+
+- In 0.1.0 a picture stood still for up to two seconds when shaders were met for the first time: they were built while it waited.
+- The game keeps all its shaders in `USRDIR/SHADERS.BIN`: 1040 fragment and 62 vertex programs in a form of its own, described in `src/shader_file.cpp`. The port reads the file (`gpu::own_programs`, toolkit), and the setup prepares every one, so a scene nobody has seen is put together at once.
+- Measured with the same recorded input, hidden, one to one and a quarter minutes, as if no scene were known: before, 247 pipelines made while pictures waited, 20.8 seconds in all; after, none, 0.18 seconds in all, the longest wait 48 ms.
+- The setup step takes 30 to 58 seconds once. A graphics card without `VK_EXT_graphics_pipeline_library` still waits at first sight.
+- Test: `python tests/shader_file.py`.

@@ -1,5 +1,5 @@
 Mercenaries 2: World in Flames (PlayStation 3) - PC version
-Version 0.1.0, an early version
+Version 0.1.1, an early version
 
 WHAT THIS IS
 This program makes a PC version of the game out of your own copy.

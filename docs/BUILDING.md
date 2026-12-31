@@ -7,7 +7,7 @@ You need Windows 10 or 11, Visual Studio 2022 Build Tools with C++ and Clang, Py
 1. Put the toolkit beside this folder, at the version this port was built with:
 
        git clone https://github.com/jeremybris/ps3-porting-playbook
-       git -C ps3-porting-playbook checkout 230e68e2e641ae5e1054d25a100ff6f593193d83
+       git -C ps3-porting-playbook checkout 414e8dd194ad7f9b02306e42096fbecf50ab1563
        git clone https://github.com/jeremybris/Mercenaries2-PS3-Recompiled
 
    `kit.txt` names the way to it. The way must not contain a space.

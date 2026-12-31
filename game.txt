@@ -1,0 +1,62 @@
+; Mercenaries 2: World in Flames, PlayStation 3, BLUS30056. Every name is explained in the kit's docs/INTERFACE.md. Check: python KIT/tools/game_file.py, KIT: the folder that kit.txt names
+
+[game]
+title = Mercenaries 2: World in Flames
+title_id = BLUS30056
+program = Mercenaries 2
+short_name = Mercenaries2PS3
+version = 0.1.0
+icon = icon/game.ico
+edition = the North American edition
+edition_short = North American edition
+what_to_bring = Your own disc of Mercenaries 2: World in Flames (BLUS30056)
+careful_waits = yes
+storage = About 16 GB with a disc image (.iso), about 5 GB with the game in a folder
+repo = jeremybris/Mercenaries2-PS3-Recompiled
+
+[program main]
+start = /dev_bdvd/PS3_GAME/USRDIR/EBOOT.BIN
+file = exe/game/EBOOT.elf
+sha1 = ef1ce9c8f3ab6a8b2a571fcfcecbb61734f26a4c
+bytes = 18205720
+from = disc PS3_GAME/USRDIR/EBOOT.BIN
+code = generated/ppu
+spu = exe/game/spu
+hooks = hooks.txt
+
+[spu]
+images = images.txt                              ; the jobs and the two schedulers of the game's own SPU job system
+
+[system]
+version = 04.93
+
+[library libsre]
+file = exe/system/libsre.prx
+sha1 = ee75dd7808903f9a52a4fc261e5cae1ab07eeb52
+bytes = 239344
+from = system sys/external/libsre.sprx
+place = 2000000
+imports_from = 1000
+
+[data mp3]                                       ; the console's MP3 decoder, which the game's sound library opens by itself
+file = exe/system/flashMP3.pic
+sha1 = 421bfa0839843c6c917616c96eeae2b7f6fa95bf
+bytes = 69695
+from = system sys/external/flashMP3.pic
+
+[disc]
+longest_name = 60
+installs = 2700                                  ; megabytes that the game copies to the console's hard disk at its first start
+sample = 18208152 PS3_GAME/USRDIR/EBOOT.BIN
+
+[start]
+set = TMX_EXACT_REPORTS 1                        ; the game asks about another thing at every place: without it patches of water and rocks are missing
+set = TMX_DIRECT 1                               ; these six: the drawing thread needs a third less time (measured on land, 27 December 2026)
+set = TMX_RELAY 1
+set = TMX_RELAY_SHOW 1
+set = TMX_ANSWERS 1
+set = TMX_ABOVE 1
+set = TMX_RING ram
+
+[pictures]
+states = states.inc                              ; pipelines learned by playing, prepared at the start: python KIT/tools/shader_states.py build/run/shaders/learned

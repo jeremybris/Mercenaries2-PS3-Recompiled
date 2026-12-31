@@ -1,0 +1,1310 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "Mercenaries 2: World in Flames (PC port)",
+  "repo": "jeremybris/Mercenaries2-PS3-Recompiled",
+  "inputs": [
+    {
+      "id": "game",
+      "role": "game",
+      "label": "Your own disc of Mercenaries 2: World in Flames (BLUS30056)",
+      "help": "A decrypted disc image (.iso), or the folder that holds PS3_GAME. A folder is used where it is.",
+      "formats": [
+        {
+          "type": "folder"
+        },
+        {
+          "type": "file",
+          "extensions": [
+            "iso"
+          ]
+        }
+      ],
+      "check": {
+        "ids": [
+          "BLUS30056"
+        ]
+      }
+    },
+    {
+      "id": "decrypt",
+      "role": "other",
+      "label": "Your RPCS3 (rpcs3.exe), to decrypt the game",
+      "help": "With the PS3 system software installed in it: 4.93 or 4.92 are tested, another version is taken too but may not work. Or a folder with the decrypted files (see README.txt).",
+      "formats": [
+        {
+          "type": "file",
+          "extensions": [
+            "exe"
+          ]
+        },
+        {
+          "type": "folder"
+        }
+      ]
+    }
+  ],
+  "prepare": {
+    "program": [
+      "Mercenaries 2.exe"
+    ],
+    "args": [
+      "--prepare",
+      "--game={input:game}",
+      "--decrypt={input:decrypt}",
+      "--data",
+      "{data}"
+    ],
+    "label": "The game's program, translated and compiled from your copy",
+    "done": [
+      "{data}/tmx_code.dll"
+    ]
+  },
+  "start": {
+    "program": [
+      "Mercenaries 2.exe"
+    ],
+    "args": [
+      "--play",
+      "--data",
+      "{data}"
+    ],
+    "opens": "game"
+  },
+  "config": [
+    {
+      "id": "main",
+      "format": "ini",
+      "file": [
+        {
+          "path": "{data}/user/settings.ini"
+        }
+      ]
+    }
+  ],
+  "saves": [
+    "{data}/user/dev_hdd0/home/00000001/savedata",
+    "{data}/user/dev_hdd0/home/00000001/trophy",
+    "{data}/user/dev_hdd0/game/BLUS30056",
+    "{data}/user/settings.ini",
+    "{data}/user/photos",
+    "{data}/user/player2/dev_hdd0/home/00000001/savedata"
+  ],
+  "folders": {
+    "game": [
+      {
+        "path": "{data}/game"
+      }
+    ],
+    "saves": [
+      {
+        "path": "{data}/user"
+      }
+    ],
+    "content": [
+      {
+        "path": "{install}/updates or DLC"
+      }
+    ],
+    "logs": [
+      {
+        "path": "{data}/logs"
+      }
+    ],
+    "run": [
+      {
+        "path": "{data}/build/run"
+      }
+    ]
+  },
+  "actions": [
+    {
+      "id": "saves",
+      "label": "Saves",
+      "help": "Your settings, and in dev_hdd0/home/00000001 your saved games and trophies.",
+      "open": "saves"
+    },
+    {
+      "id": "content",
+      "label": "Open Updates or DLC Folder",
+      "help": "Put your own packages (.pkg) or unpacked folders here: the game takes them in at its next start. Keep your own copies elsewhere: Uninstall deletes this folder.",
+      "open": "content"
+    },
+    {
+      "id": "shaders",
+      "label": "Shader cache",
+      "help": "Shaders made for your graphics card. Clearing only helps if graphics look wrong after an update. The game makes them again while you play; Set Up Again makes them all at once.",
+      "clear": "run/shaders"
+    },
+    {
+      "id": "log",
+      "label": "Log",
+      "help": "What happened when the game last ran: Mercenaries 2.log, without your name and folders. It is made for reports.",
+      "open": "logs"
+    }
+  ],
+  "exit_codes": {
+    "0": "ok",
+    "1": "The game was still being prepared, and that did not work. Press Play to go on with it. If that does not help, use Set Up Again.",
+    "2": "The game is not set up, or files of it are missing or damaged. Set it up again.",
+    "6": "The graphics card's driver has not let go of the game yet. Wait a moment and press Play again. If that does not help, restart the PC."
+  },
+  "system": {
+    "windows": {
+      "version": "10",
+      "graphics": {
+        "vulkan": "1.3"
+      }
+    },
+    "minimum": {
+      "os": "Windows 10 or 11 (64 bit)",
+      "cpu": "A processor with AVX2 and FMA (Intel from 2013, AMD from 2015)",
+      "cpu_features": [
+        "avx2"
+      ],
+      "gpu": "A graphics card with Vulkan 1.3",
+      "ram": "8 GB",
+      "storage": "About 16 GB with a disc image (.iso), about 5 GB with the game in a folder"
+    }
+  },
+  "groups": [
+    {
+      "id": "Display"
+    },
+    {
+      "id": "Graphics"
+    },
+    {
+      "id": "Performance"
+    },
+    {
+      "id": "Audio"
+    },
+    {
+      "id": "Controls"
+    }
+  ],
+  "settings": [
+    {
+      "id": "screen_mode",
+      "label": "Screen mode",
+      "help": "A window on the desktop, or the whole screen. Alt+Enter or F11 switches in the game.",
+      "group": "Display",
+      "choices": [
+        {
+          "label": "Windowed",
+          "set": {
+            "picture/fullscreen": "0"
+          }
+        },
+        {
+          "label": "Borderless fullscreen",
+          "set": {
+            "picture/fullscreen": "1"
+          }
+        }
+      ],
+      "defaults": {
+        "picture/fullscreen": "1"
+      }
+    },
+    {
+      "id": "window_size",
+      "label": "Window size",
+      "help": "How big the window is.",
+      "group": "Display",
+      "choices": [
+        {
+          "label": "1280 x 720",
+          "set": {
+            "picture/window": "1280x720"
+          }
+        },
+        {
+          "label": "1600 x 900",
+          "set": {
+            "picture/window": "1600x900"
+          }
+        },
+        {
+          "label": "1920 x 1080",
+          "set": {
+            "picture/window": "1920x1080"
+          }
+        },
+        {
+          "label": "2560 x 1440",
+          "set": {
+            "picture/window": "2560x1440"
+          }
+        },
+        {
+          "label": "3200 x 1800",
+          "set": {
+            "picture/window": "3200x1800"
+          }
+        },
+        {
+          "label": "3840 x 2160",
+          "set": {
+            "picture/window": "3840x2160"
+          }
+        }
+      ],
+      "defaults": {
+        "picture/window": "1280x720"
+      }
+    },
+    {
+      "id": "vsync",
+      "label": "Vsync",
+      "help": "On: no tearing, slightly more latency.",
+      "group": "Display",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "picture/vsync": "0"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "picture/vsync": "1"
+          }
+        }
+      ],
+      "defaults": {
+        "picture/vsync": "1"
+      }
+    },
+    {
+      "id": "hdr",
+      "label": "HDR",
+      "help": "Sun, fire, sparks and lamps brighter than white, on a display with HDR.",
+      "group": "Display",
+      "choices": [
+        {
+          "label": "Off (original)",
+          "set": {
+            "picture/hdr": "0"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "picture/hdr": "1"
+          }
+        }
+      ],
+      "defaults": {
+        "picture/hdr": "0"
+      }
+    },
+    {
+      "id": "hdr_peak",
+      "label": "HDR brightest light",
+      "help": "What the display can do at most, in nits.",
+      "group": "Display",
+      "choices": [
+        {
+          "label": "Auto",
+          "set": {
+            "picture/hdr_peak": "auto"
+          }
+        },
+        {
+          "label": "250",
+          "set": {
+            "picture/hdr_peak": "250"
+          }
+        },
+        {
+          "label": "300",
+          "set": {
+            "picture/hdr_peak": "300"
+          }
+        },
+        {
+          "label": "350",
+          "set": {
+            "picture/hdr_peak": "350"
+          }
+        },
+        {
+          "label": "400",
+          "set": {
+            "picture/hdr_peak": "400"
+          }
+        },
+        {
+          "label": "450",
+          "set": {
+            "picture/hdr_peak": "450"
+          }
+        },
+        {
+          "label": "500",
+          "set": {
+            "picture/hdr_peak": "500"
+          }
+        },
+        {
+          "label": "600",
+          "set": {
+            "picture/hdr_peak": "600"
+          }
+        },
+        {
+          "label": "700",
+          "set": {
+            "picture/hdr_peak": "700"
+          }
+        },
+        {
+          "label": "800",
+          "set": {
+            "picture/hdr_peak": "800"
+          }
+        },
+        {
+          "label": "900",
+          "set": {
+            "picture/hdr_peak": "900"
+          }
+        },
+        {
+          "label": "1000",
+          "set": {
+            "picture/hdr_peak": "1000"
+          }
+        },
+        {
+          "label": "1100",
+          "set": {
+            "picture/hdr_peak": "1100"
+          }
+        },
+        {
+          "label": "1200",
+          "set": {
+            "picture/hdr_peak": "1200"
+          }
+        },
+        {
+          "label": "1300",
+          "set": {
+            "picture/hdr_peak": "1300"
+          }
+        },
+        {
+          "label": "1400",
+          "set": {
+            "picture/hdr_peak": "1400"
+          }
+        },
+        {
+          "label": "1500",
+          "set": {
+            "picture/hdr_peak": "1500"
+          }
+        },
+        {
+          "label": "1600",
+          "set": {
+            "picture/hdr_peak": "1600"
+          }
+        },
+        {
+          "label": "1800",
+          "set": {
+            "picture/hdr_peak": "1800"
+          }
+        },
+        {
+          "label": "2000",
+          "set": {
+            "picture/hdr_peak": "2000"
+          }
+        },
+        {
+          "label": "2500",
+          "set": {
+            "picture/hdr_peak": "2500"
+          }
+        },
+        {
+          "label": "3000",
+          "set": {
+            "picture/hdr_peak": "3000"
+          }
+        },
+        {
+          "label": "4000",
+          "set": {
+            "picture/hdr_peak": "4000"
+          }
+        }
+      ],
+      "defaults": {
+        "picture/hdr_peak": "auto"
+      }
+    },
+    {
+      "id": "hdr_scene",
+      "label": "HDR scene",
+      "help": "How bright white is in the 3D scene, in nits.",
+      "group": "Display",
+      "choices": [
+        {
+          "label": "80",
+          "set": {
+            "picture/hdr_scene": "80"
+          }
+        },
+        {
+          "label": "100",
+          "set": {
+            "picture/hdr_scene": "100"
+          }
+        },
+        {
+          "label": "120",
+          "set": {
+            "picture/hdr_scene": "120"
+          }
+        },
+        {
+          "label": "140",
+          "set": {
+            "picture/hdr_scene": "140"
+          }
+        },
+        {
+          "label": "160",
+          "set": {
+            "picture/hdr_scene": "160"
+          }
+        },
+        {
+          "label": "180",
+          "set": {
+            "picture/hdr_scene": "180"
+          }
+        },
+        {
+          "label": "200 (standard)",
+          "set": {
+            "picture/hdr_scene": "200"
+          }
+        },
+        {
+          "label": "220",
+          "set": {
+            "picture/hdr_scene": "220"
+          }
+        },
+        {
+          "label": "250",
+          "set": {
+            "picture/hdr_scene": "250"
+          }
+        },
+        {
+          "label": "280",
+          "set": {
+            "picture/hdr_scene": "280"
+          }
+        },
+        {
+          "label": "300",
+          "set": {
+            "picture/hdr_scene": "300"
+          }
+        },
+        {
+          "label": "350",
+          "set": {
+            "picture/hdr_scene": "350"
+          }
+        },
+        {
+          "label": "400",
+          "set": {
+            "picture/hdr_scene": "400"
+          }
+        },
+        {
+          "label": "450",
+          "set": {
+            "picture/hdr_scene": "450"
+          }
+        },
+        {
+          "label": "500",
+          "set": {
+            "picture/hdr_scene": "500"
+          }
+        }
+      ],
+      "defaults": {
+        "picture/hdr_scene": "200"
+      }
+    },
+    {
+      "id": "hdr_menus",
+      "label": "HDR menus and signs",
+      "help": "How bright white is in menus, signs and films, in nits.",
+      "group": "Display",
+      "choices": [
+        {
+          "label": "80",
+          "set": {
+            "picture/hdr_menus": "80"
+          }
+        },
+        {
+          "label": "100",
+          "set": {
+            "picture/hdr_menus": "100"
+          }
+        },
+        {
+          "label": "120",
+          "set": {
+            "picture/hdr_menus": "120"
+          }
+        },
+        {
+          "label": "140",
+          "set": {
+            "picture/hdr_menus": "140"
+          }
+        },
+        {
+          "label": "160",
+          "set": {
+            "picture/hdr_menus": "160"
+          }
+        },
+        {
+          "label": "180",
+          "set": {
+            "picture/hdr_menus": "180"
+          }
+        },
+        {
+          "label": "200 (standard)",
+          "set": {
+            "picture/hdr_menus": "200"
+          }
+        },
+        {
+          "label": "220",
+          "set": {
+            "picture/hdr_menus": "220"
+          }
+        },
+        {
+          "label": "250",
+          "set": {
+            "picture/hdr_menus": "250"
+          }
+        },
+        {
+          "label": "280",
+          "set": {
+            "picture/hdr_menus": "280"
+          }
+        },
+        {
+          "label": "300",
+          "set": {
+            "picture/hdr_menus": "300"
+          }
+        },
+        {
+          "label": "350",
+          "set": {
+            "picture/hdr_menus": "350"
+          }
+        },
+        {
+          "label": "400",
+          "set": {
+            "picture/hdr_menus": "400"
+          }
+        },
+        {
+          "label": "450",
+          "set": {
+            "picture/hdr_menus": "450"
+          }
+        },
+        {
+          "label": "500",
+          "set": {
+            "picture/hdr_menus": "500"
+          }
+        }
+      ],
+      "defaults": {
+        "picture/hdr_menus": "200"
+      }
+    },
+    {
+      "id": "hdr_black",
+      "label": "HDR dark parts",
+      "help": "For displays that swallow the darkest steps.",
+      "group": "Display",
+      "choices": [
+        {
+          "label": "As they are",
+          "set": {
+            "picture/hdr_black": "0"
+          }
+        },
+        {
+          "label": "+10%",
+          "set": {
+            "picture/hdr_black": "0.1"
+          }
+        },
+        {
+          "label": "+20%",
+          "set": {
+            "picture/hdr_black": "0.2"
+          }
+        },
+        {
+          "label": "+30%",
+          "set": {
+            "picture/hdr_black": "0.3"
+          }
+        },
+        {
+          "label": "+40%",
+          "set": {
+            "picture/hdr_black": "0.4"
+          }
+        },
+        {
+          "label": "+50%",
+          "set": {
+            "picture/hdr_black": "0.5"
+          }
+        },
+        {
+          "label": "+60%",
+          "set": {
+            "picture/hdr_black": "0.6"
+          }
+        },
+        {
+          "label": "+70%",
+          "set": {
+            "picture/hdr_black": "0.7"
+          }
+        },
+        {
+          "label": "+80%",
+          "set": {
+            "picture/hdr_black": "0.8"
+          }
+        },
+        {
+          "label": "+90%",
+          "set": {
+            "picture/hdr_black": "0.9"
+          }
+        },
+        {
+          "label": "+100%",
+          "set": {
+            "picture/hdr_black": "1"
+          }
+        }
+      ],
+      "defaults": {
+        "picture/hdr_black": "0"
+      }
+    },
+    {
+      "id": "hdr_look",
+      "label": "HDR light above white",
+      "help": "How far the lights go beyond white.",
+      "group": "Display",
+      "choices": [
+        {
+          "label": "Faithful",
+          "set": {
+            "picture/hdr_look": "faithful"
+          }
+        },
+        {
+          "label": "Medium",
+          "set": {
+            "picture/hdr_look": "middle"
+          }
+        },
+        {
+          "label": "Strong",
+          "set": {
+            "picture/hdr_look": "strong"
+          }
+        }
+      ],
+      "defaults": {
+        "picture/hdr_look": "middle"
+      }
+    },
+    {
+      "id": "overlay",
+      "label": "Performance overlay",
+      "help": "Counter: one small line. Basic: frame rate. Advanced: also frame time, CPU, GPU, memory.",
+      "group": "Display",
+      "choices": [
+        {
+          "label": "Off (original)",
+          "set": {
+            "picture/overlay": "off"
+          }
+        },
+        {
+          "label": "Counter",
+          "set": {
+            "picture/overlay": "counter"
+          }
+        },
+        {
+          "label": "Basic",
+          "set": {
+            "picture/overlay": "basic"
+          }
+        },
+        {
+          "label": "Advanced",
+          "set": {
+            "picture/overlay": "advanced"
+          }
+        }
+      ],
+      "defaults": {
+        "picture/overlay": "off"
+      }
+    },
+    {
+      "id": "language",
+      "label": "Language",
+      "help": "The language of texts and voices. These pages follow at once, the game's own texts and voices need a new start.",
+      "group": "Display",
+      "choices": [
+        {
+          "label": "Automatic (Windows)",
+          "set": {
+            "game/language": "auto"
+          }
+        },
+        {
+          "label": "English",
+          "set": {
+            "game/language": "english"
+          }
+        },
+        {
+          "label": "French",
+          "set": {
+            "game/language": "french"
+          }
+        },
+        {
+          "label": "Spanish",
+          "set": {
+            "game/language": "spanish"
+          }
+        }
+      ],
+      "defaults": {
+        "game/language": "auto"
+      }
+    },
+    {
+      "id": "resolution",
+      "label": "Resolution",
+      "help": "The size everything is drawn at.",
+      "group": "Graphics",
+      "choices": [
+        {
+          "label": "1280 x 720 (original)",
+          "set": {
+            "picture/resolution": "1280x720"
+          }
+        },
+        {
+          "label": "1920 x 1080 (1080p)",
+          "set": {
+            "picture/resolution": "1920x1080"
+          }
+        },
+        {
+          "label": "2560 x 1440 (1440p)",
+          "set": {
+            "picture/resolution": "2560x1440"
+          }
+        },
+        {
+          "label": "3840 x 2160 (4K)",
+          "set": {
+            "picture/resolution": "3840x2160"
+          }
+        },
+        {
+          "label": "Display",
+          "set": {
+            "picture/resolution": "display"
+          }
+        }
+      ],
+      "defaults": {
+        "picture/resolution": "1280x720"
+      }
+    },
+    {
+      "id": "supersampling",
+      "label": "Internal resolution",
+      "help": "Above 100%: finer, smoother edges, costs graphics card time.",
+      "group": "Graphics",
+      "choices": [
+        {
+          "label": "100% (original)",
+          "set": {
+            "picture/scale": "1"
+          }
+        },
+        {
+          "label": "125%",
+          "set": {
+            "picture/scale": "1.25"
+          }
+        },
+        {
+          "label": "150%",
+          "set": {
+            "picture/scale": "1.5"
+          }
+        },
+        {
+          "label": "175%",
+          "set": {
+            "picture/scale": "1.75"
+          }
+        },
+        {
+          "label": "200%",
+          "set": {
+            "picture/scale": "2"
+          }
+        }
+      ],
+      "defaults": {
+        "picture/scale": "1"
+      }
+    },
+    {
+      "id": "frame_rate",
+      "label": "Frame rate",
+      "help": "The game keeps its normal speed.",
+      "group": "Performance",
+      "choices": [
+        {
+          "label": "30 FPS",
+          "set": {
+            "picture/fps": "30"
+          }
+        },
+        {
+          "label": "60 FPS",
+          "set": {
+            "picture/fps": "60"
+          }
+        },
+        {
+          "label": "120 FPS",
+          "set": {
+            "picture/fps": "120"
+          }
+        }
+      ],
+      "defaults": {
+        "picture/fps": "60"
+      }
+    },
+    {
+      "id": "sound",
+      "label": "Sound",
+      "help": "Everything the game plays.",
+      "group": "Audio",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "sound/on": "0"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "sound/on": "1"
+          }
+        }
+      ],
+      "defaults": {
+        "sound/on": "1"
+      }
+    },
+    {
+      "id": "night_mode",
+      "label": "Night mode",
+      "help": "Quiet and loud closer together.",
+      "group": "Audio",
+      "choices": [
+        {
+          "label": "Off (original)",
+          "set": {
+            "sound/night_mode": "0"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "sound/night_mode": "1"
+          }
+        }
+      ],
+      "defaults": {
+        "sound/night_mode": "0"
+      }
+    },
+    {
+      "id": "vibration",
+      "label": "Vibration",
+      "help": "Rumble strength; 100% as on the console.",
+      "group": "Controls",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "controls/vibration": "0"
+          }
+        },
+        {
+          "label": "25%",
+          "set": {
+            "controls/vibration": "25"
+          }
+        },
+        {
+          "label": "50%",
+          "set": {
+            "controls/vibration": "50"
+          }
+        },
+        {
+          "label": "75%",
+          "set": {
+            "controls/vibration": "75"
+          }
+        },
+        {
+          "label": "100% (original)",
+          "set": {
+            "controls/vibration": "100"
+          }
+        }
+      ],
+      "defaults": {
+        "controls/vibration": "100"
+      }
+    },
+    {
+      "id": "haptics",
+      "label": "Haptics",
+      "help": "DualSense on its USB cable, and Switch Pro.",
+      "group": "Controls",
+      "choices": [
+        {
+          "label": "Off (original)",
+          "set": {
+            "controls/haptics": "off"
+          }
+        },
+        {
+          "label": "Vibration",
+          "set": {
+            "controls/haptics": "vibration"
+          }
+        }
+      ],
+      "defaults": {
+        "controls/haptics": "off"
+      }
+    },
+    {
+      "id": "haptics_strength",
+      "label": "Haptics strength",
+      "help": "Only for haptics; the motors have the row Vibration.",
+      "group": "Controls",
+      "choices": [
+        {
+          "label": "25%",
+          "set": {
+            "controls/haptics_strength": "25"
+          }
+        },
+        {
+          "label": "50%",
+          "set": {
+            "controls/haptics_strength": "50"
+          }
+        },
+        {
+          "label": "75%",
+          "set": {
+            "controls/haptics_strength": "75"
+          }
+        },
+        {
+          "label": "100% (original)",
+          "set": {
+            "controls/haptics_strength": "100"
+          }
+        },
+        {
+          "label": "125%",
+          "set": {
+            "controls/haptics_strength": "125"
+          }
+        },
+        {
+          "label": "150%",
+          "set": {
+            "controls/haptics_strength": "150"
+          }
+        }
+      ],
+      "defaults": {
+        "controls/haptics_strength": "100"
+      }
+    },
+    {
+      "id": "trigger_motors",
+      "label": "Trigger vibration",
+      "help": "Xbox One and newer.",
+      "group": "Controls",
+      "choices": [
+        {
+          "label": "Off (original)",
+          "set": {
+            "controls/trigger_motors": "off"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "controls/trigger_motors": "on"
+          }
+        }
+      ],
+      "defaults": {
+        "controls/trigger_motors": "off"
+      }
+    },
+    {
+      "id": "light",
+      "label": "Light bar",
+      "help": "",
+      "group": "Controls",
+      "choices": [
+        {
+          "label": "By player (original)",
+          "set": {
+            "controls/light": "player"
+          }
+        },
+        {
+          "label": "Off",
+          "set": {
+            "controls/light": "off"
+          }
+        },
+        {
+          "label": "White",
+          "set": {
+            "controls/light": "white"
+          }
+        },
+        {
+          "label": "Red",
+          "set": {
+            "controls/light": "red"
+          }
+        },
+        {
+          "label": "Blue",
+          "set": {
+            "controls/light": "blue"
+          }
+        },
+        {
+          "label": "Green",
+          "set": {
+            "controls/light": "green"
+          }
+        },
+        {
+          "label": "Yellow",
+          "set": {
+            "controls/light": "yellow"
+          }
+        },
+        {
+          "label": "Orange",
+          "set": {
+            "controls/light": "orange"
+          }
+        },
+        {
+          "label": "Purple",
+          "set": {
+            "controls/light": "purple"
+          }
+        }
+      ],
+      "defaults": {
+        "controls/light": "player"
+      }
+    },
+    {
+      "id": "nintendo",
+      "label": "Nintendo buttons",
+      "help": "Which button of a Switch controller confirms.",
+      "group": "Controls",
+      "choices": [
+        {
+          "label": "By position (original)",
+          "set": {
+            "controls/nintendo_labels": "off"
+          }
+        },
+        {
+          "label": "By label",
+          "set": {
+            "controls/nintendo_labels": "on"
+          }
+        }
+      ],
+      "defaults": {
+        "controls/nintendo_labels": "off"
+      }
+    },
+    {
+      "id": "deadzone",
+      "label": "Stick deadzone",
+      "help": "Ignores small stick movements: for worn sticks that drift.",
+      "group": "Controls",
+      "choices": [
+        {
+          "label": "Game's own (original)",
+          "set": {
+            "controls/dead_zone": "0"
+          }
+        },
+        {
+          "label": "5%",
+          "set": {
+            "controls/dead_zone": "5"
+          }
+        },
+        {
+          "label": "10%",
+          "set": {
+            "controls/dead_zone": "10"
+          }
+        },
+        {
+          "label": "15%",
+          "set": {
+            "controls/dead_zone": "15"
+          }
+        },
+        {
+          "label": "20%",
+          "set": {
+            "controls/dead_zone": "20"
+          }
+        },
+        {
+          "label": "25%",
+          "set": {
+            "controls/dead_zone": "25"
+          }
+        },
+        {
+          "label": "30%",
+          "set": {
+            "controls/dead_zone": "30"
+          }
+        }
+      ],
+      "defaults": {
+        "controls/dead_zone": "0"
+      }
+    },
+    {
+      "id": "swap_shoulders",
+      "label": "Shoulder buttons",
+      "help": "Which of the buttons behind the controller does what.",
+      "group": "Controls",
+      "choices": [
+        {
+          "label": "As on the console (original)",
+          "set": {
+            "controls/swap_shoulders": "off"
+          }
+        },
+        {
+          "label": "Swapped",
+          "set": {
+            "controls/swap_shoulders": "on"
+          }
+        }
+      ],
+      "defaults": {
+        "controls/swap_shoulders": "off"
+      }
+    },
+    {
+      "id": "keyboard_player",
+      "label": "Keyboard",
+      "help": "Off: the game does not listen to the keyboard.",
+      "group": "Controls",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "controls/keyboard_player": "off"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "controls/keyboard_player": "player 1"
+          }
+        }
+      ],
+      "defaults": {
+        "controls/keyboard_player": "player 1"
+      }
+    }
+  ]
+}

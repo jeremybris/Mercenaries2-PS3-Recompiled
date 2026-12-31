@@ -1,0 +1,2 @@
+EA\.BIK | 2 | *0:start,1.5:cross
+SHELL_MAINMENU\.BIK | 4 | 0:cross

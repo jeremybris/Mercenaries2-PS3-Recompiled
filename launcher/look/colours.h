@@ -1,0 +1,2 @@
+// The colours of the messages over the game (the kit's runtime/src/player.cpp takes this file, inside its namespace tmx::rt), 0xRRGGBB: the same olive and orange as look.h
+namespace look { constexpr u32 PAPER = 0x1C1E19, INK = 0xF1ECE1, DIM = 0xB9BDA5, MARK = 0xF9782E, ON_MARK = 0x13160F, KEY = 0x393F2E; constexpr wchar_t FACE[] = L"Cratemark"; }      // ON_MARK: letters on MARK. FACE: the family name in title.ttf (tools/make_font.py)

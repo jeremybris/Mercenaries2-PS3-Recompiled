@@ -1,0 +1,3 @@
+; Online Play is off at first and is switched on in Options, Recomp
+EA\.BIK | 2 | *0:start,1.5:cross
+SHELL_MAINMENU\.BIK | 4 | 0:cross,3:down,3.7:down,4.4:down,5.4:cross,8:down,8.7:down,9.4:down,10.1:down,11.5:cross,14:down,14.5:down,15:down,15.5:down,16:down,16.5:down,17:down,17.5:down,18:down,18.5:down,19:down,20.5:right,22:down,23:right,24:left,25:up,27:circle,30:circle

@@ -1,0 +1,155 @@
+# What this game gives its player, rule by rule: docs/PLAYER_STANDARD.md of the kit. Made by kit/tools/standard.py; change state and proof, not number and sign.
+# One folder, one button. The player puts everything into one folder, in any order. The setup finds it, shows found / missing / optional, and installs.
+1.1 | open | the installation from the packed file worked with a disc image and RPCS3, as RecompLauncher starts it  # 177ed661
+# Needed: the player's own copy of the game, and the player's own RPCS3, which decrypts it. Optional: the game's update files; without them the game is 
+1.2 | open | own disc and own RPCS3, as the setup asks; an update of the game was not tried  # 745f0f8e
+# Never in your download: the game, updates, system software, keys, and no code translated from the game. That is made on the player's own device.
+1.3 | open | searched for in the finished package by check_release.py; the translation is made on the player's PC  # 84011b31
+# It can be stopped and goes on later, finds and repairs damaged files, updates an older version without touching saves and settings, needs no administr
+1.4 | open | the parts come from the toolkit; stopping, repairing and updating were not tried with this game  # bcac341a
+# It offers to bring over saves from the emulator: copied, never moved or changed.
+1.5 | open | the toolkit's page for saves from RPCS3; not tried with this game  # 71a5830c
+# One icon for setup, game, settings program, shortcuts and guide, in all sizes from 16 to 256. Name its maker in the list of licences.
+1.6 | open | a plain icon of its own, drawn for this port; the person the port is for has not judged it yet  # d78b399c
+# It works from RecompLauncher from an empty folder to the running game (section 9), and just as well without it.
+1.7 | open | recomplauncher.json is made; not tried in RecompLauncher itself  # c112e815
+# The game's own trophies with their names, pictures and conditions, read from the player's own copy, shown in the game and handed to RecompLauncher. If
+1.8 | open | trophies are read from the player's disc and written; not compared one by one  # 9acba6ea
+# Settings and saves always survive an update, a repair and a new setup. The game keeps older copies of its saves to go back to.
+1.9 | open | saves lie in Saved Games, outside the program, those of player 2 in split-screen inside the game's folder; no menu to go back to an older one  # eeae4cbc
+# Saved games lie where Windows keeps them: in "Saved Games" of the player's own user folder, in a folder with the game's name. Windows is asked where t
+1.10 | open | Saved Games\Mercenaries 2, asked from Windows; under RecompLauncher in the folder it gives  # 8daa5ac2
+# A folder updates or DLC beside the program: packages (.pkg) and unpacked folders that the player puts there are added to the game at the next start, e
+1.11 | open | the folder is there; no update or DLC of this game was tried  # c5eba5ab
+# One real, large screenshot for every step, in the order the player does it, with marks on what to click and one or two short sentences. Somebody who h
+2.1 | open | the guide has pictures of the setup and the settings only, not of every step  # 7416c853
+# From the unpacked download to the first match: the one folder, RPCS3 and its system software, the setup window (all found; something missing), what Wi
+2.2 | open | the guide covers setup, settings and playing with two in short; what Windows says is told in words  # 03445b95
+# It says that the player needs their own copy. It never says where to get a game, updates or keys.
+2.3 | open | said in README.txt, the guide and on the page  # 6eb0493a
+# Take the pictures in neutral folders. Nothing personal in them. What can't be photographed is a clear sketch.
+2.4 | open | pictures taken in a neutral folder; looked at  # 7f085ada
+# No launcher. The game starts at once, and no settings window of yours opens over the running game.
+3.1 | open | the game starts at once after the setup  # 219df104
+# A small "GAME Configuration" program beside the game, with its name and icon: all PC settings, SAVE, a question when something isn't saved, RESTORE DE
+3.2 | open | Mercenaries 2 Configuration.exe is there  # ab19843a
+# The same settings in the game's own options menu, from the main menu and from the pause menu, in its own look and in every language the game has. If a
+3.3 | open | Options, Recomp has 17 rows in the main menu and 18 in the pause menu, in English only; picture, sound and controller settings are in the Configuration program too  # 28c293e4
+# At once. A change is seen in the running game. What truly can't change while playing says so in its row, and the game offers to restart itself. Each r
+3.4 | open | the rows of Recomp work at once; not every row was changed in a level  # 91064d7d
+# APPLY keeps the changes. It lies on a button that means nothing else there and asks: save the changes, yes or no? No puts everything back. Leaving wit
+3.5 | open | the game's own menu keeps a change at once, without a question; the Configuration program asks  # a08dea4d
+# Grey with a reason. What this PC can't use, or what another setting has taken over, is grey and says why. It comes back as it was.
+3.6 | open | partly: HDR says why it is off; not every row was gone through  # 75a165bc
+# A setting that could leave the player without a picture goes back by itself after some seconds. Defaults for a page and for everything.
+3.7 | open | no button for the defaults in the game's menu; the Configuration program has one  # 5e30d3ff
+# Skipping: at the start a button skips each logo and film and is shown on the screen; "Skip intro" goes straight to the main menu. Story films are skip
+3.8 | open | the films at the start are the game's, a button skips them  # dd9fb5e9
+# Always there: prepare the shaders again (with progress, can be stopped), save a report (the player sees what is in it), performance display, version.
+3.9 | open | report, shaders and performance display come from the toolkit; not all tried with this game  # e3043059
+# Every game has its own look, in every part the player sees. Background, panels, colours and lettering of the settings program and the setup, the quest
+3.10 | open | own colours, lettering, pointer and icon; pages of the game's own menu are the game's  # aa985851
+# "Exit to desktop" in the game's own menu. A console game has no way to the desktop. It asks first, with "no" chosen and with what is lost, and it lets
+3.11 | open | the game's own Quit in its menus  # 484a1b2e
+# Updates from inside the game. A row "Check for updates" in PC SETTINGS and in the Configuration program: it shows the new version and what has changed
+3.12 | open | not there: a new version comes from the release page  # 442b908a
+# The device used last leads. Moving the mouse shows the pointer until a controller is used. A shaking table or a drifting stick switches nothing. In a 
+4.1 | open | from the toolkit; tried with pretended controllers and by the person the port is for with one  # c9f08d00
+# The mouse can do everything in every menu: point, click, wheel.
+4.2 | open | not there: the game's menus take buttons, no pointer  # 40796604
+# As many controllers as possible without work for the player: Xbox 360, One, Series; DualShock 3 and 4, DualSense; Switch Pro and Joy-Cons; 8BitDo in a
+4.3 | open | from the toolkit's input layer; no list of models was tried  # d28f925b
+# Vibration, light, motion and triggers where they exist. DualSense: vibration and adaptive triggers are two switches, and both work together.
+4.4 | open | vibration for shots and lost health; not judged with a real controller; no adaptive triggers  # a68f51cc
+# Every key and button can be changed, and an unknown controller can be taught.
+4.5 | open | buttons and keys only in settings.ini; the keyboard has no layout made for this game, and the page says so  # f0a217ec
+# The game pauses when the controller goes or the window loses focus (can be switched off).
+4.6 | open | not there: the game plays on in the background, because the port cannot tell play from a film yet; loss of the controller was not tried  # fc192284
+# Real haptics: Off, Vibration, Full, beside the adaptive triggers. For the voice coils of the DualSense and the HD Rumble of Switch controllers: first 
+4.7 | open | Vibration for haptics is there, Full is not  # eff2d9a1
+# The signs always belong to the device in the player's hands. With keyboard and mouse the name of the key that is set now; Xbox, Nintendo and PlayStati
+4.8 | open | not there: the game always shows the signs of the PlayStation controller  # fe56b609
+# Every input answers at once and for as long as it is held. Hold walking, turning, shooting and aiming for ten seconds each: from a stand, after a paus
+4.9 | open | single and automatic fire were seen by script at up to 120 pictures a second; holding for ten seconds was not  # f1d6bca1
+# The first start chooses what fits the PC: resolution and shape of its display, frame rate, effects. Tried for five kinds of PC by a script with made-u
+5.1 | open | the first start takes the toolkit's choice of resolution, and 60 pictures a second  # 1b8cc3ec
+# Any window size, wide screens (the scene, the signs and the menus), any frame rate with the right speed of the game: the original one, fixed steps, th
+5.2 | open | 30, 60 and 120 pictures a second with the right speed, 120 measured on the water of the first mission only; the picture stays 16:9  # 86bd4f43
+# Internal resolution from 25 to 200 %; upscaling as in section 7.
+5.3 | open | 100 to 200 % by the row Internal Resolution; no upscaling  # 39a8a308
+# Sound without breaks in the hardest fights, a choice of the output device, a night mode.
+5.4 | open | no late sound in the measured runs of the first mission; later missions were not played  # 0de8f268
+# Real HDR: highlights brighter than white with a tone curve of its own, not a stretched picture. A calibration window at the edge with the picture visi
+5.5 | open | HDR with paper white and peak brightness; no calibration picture for this game, not seen on a real HDR display  # 1404f55d
+# Colour: exposure, highlights, shadows, contrast, saturation, temperature; for the scene only, not for menus and signs. The middle is the original.
+5.6 | open | not there: colours need a marked 3D scene, which this game does not have yet  # d193cdeb
+# Photo mode: the game stands still, the camera goes anywhere; zoom, depth of field, looks, signs and player on or off, pictures larger than the screen.
+5.7 | open | not there  # 690339bc
+# A native version for the Steam Deck and Linux that stands alone: one download with its own installer that builds the game there, from the player's own
+5.8 | open | not there: Windows only  # b1f3ed71
+# No stutter. Shaders are made before they are needed. A hitch is counted and written into the log with its cause. Measure on a fresh installation, not 
+5.9 | open | what is seen for the first time can still hitch; 757 of 794 pipelines were ready six seconds after the start  # 6d87cb72
+# Fast on weaker PCs too. Find out which thread holds the frame back ([PLAYBOOK.md, step 9](PLAYBOOK.md)), then measure each cure in the same place befo
+5.10 | open | measured on one PC with an Intel Arc B390 only  # 4183acef
+# Real surround sound, 5.1 and 7.1. The source is the game's own mix before anything is folded together: the game is told how many speakers the player r
+5.11 | open | not there: stereo, as the toolkit mixes it  # d85e4eb7
+# The field of view and wide pictures change everything together: world, weapon, hands, sights and marks, in the campaign and in multiplayer. Each camer
+5.12 | open | not there: the picture stays 16:9 with the field of view of the console  # 2489e62a
+# The number 1.0.0 is for the finished, public version only. Everything before it is "test 1", "test 2" and so on. A number is given once: a changed fil
+6.1 | open | this version is 0.1.0 and called an early version  # 84ac95dd
+# Real play by an automatic player, not only timed button presses. Sound is judged by what really goes out.
+6.2 | open | scripts press buttons and look at pictures; one of them played the first mission up to the gate by itself  # 6b77bb5e
+# Controllers are listed honestly: tried with a real one, with a pretended one, or only known from a list.
+6.3 | open | the page says that no list of controllers was tried  # 48e10b97
+# Somebody who didn't build it reviews it and tries to prove it wrong. Then a person plays it. Nothing is published without their word.
+6.4 | open | reviewed before 0.1.0 by other AI helpers; published at the word of the person the port is for  # d994dcba
+# Nothing personal and no game data in anything that goes out: program, papers, pictures, file properties, reports. A script checks it, and a planted na
+6.5 | open | look_private.py and a search with a planted name before publishing  # 754b6960
+# The game goes online only when the player asks for a download.
+6.6 | open | online play is off at first, contacts no server, and the page says that it is not encrypted and who can come in  # 1ab88526
+# A release is refused as long as standard.py release GAME_FOLDER doesn't say "ready". Each test version too: standard.py handover GAME_FOLDER has to sa
+6.7 | open | not ready for 1.0.0; that is why this is 0.1.0  # 760bbcc6
+# The public page says only what is true: what was tried on which hardware, and what isn't there.
+6.8 | open | the page lists what was tested on which PC and what was not  # faa04352
+# The drive stays clean: test installations and old builds go after every release. Sources, notes, recordings and evidence of unsolved faults stay.
+6.9 | open | to be done after the release  # 208fab01
+# Questions to the person the port is for come once and together, at the start.
+6.10 | open | the questions came one by one while the port was made  # c712f1e1
+# Compare with a real console before anybody else sees it: main menu, films and one place of every level beside a recording that names the console. Look
+6.11 | open | not done: no comparison with a real console  # 16720897
+# What was found in one game is looked for in all others. Go through [FAULTS_TO_LOOK_FOR.md](FAULTS_TO_LOOK_FOR.md) before every test version, and add w
+6.12 | open | not gone through completely  # e4834ad9
+# The first file on the release page is the game. GitHub sorts files by name. People took our list of checksums for the game, because it stood on top. C
+6.13 | open | the archive of the game is the only file beside its checksum, which is called verify-...  # 5e973401
+# Every version is tried as the player gets it: from the packed file, installed, started the way a player starts it, from the menu into a level. Test sc
+6.14 | open | the installation from the packed file was tried on the PC it was made on, by script into the first mission  # cde5663d
+# Every change of place is made at least 20 times: film to level, level to film, menu to level, level to level, with the film seen to its end and skippe
+6.15 | open | not done 20 times each  # efd4bd6f
+# A player's report is enough to find the fault. It holds the logs, what every thread waited for at a standstill, the settings, and the tape: what the g
+6.16 | open | log and report are there; a recorded tape of the play is not  # c1f4d0d2
+# One row: Off, FSR 3, FSR 4, DLSS, XeSS, each in its newest version. No FSR 1 or 2, not even for the time being. All four need the movement of every pi
+7.1 | open | not there: no upscaling, it needs the movement of every pixel, which was not worked out for this game  # cd8e7202
+# Quality steps with the makers' own names and factors, counted from the display resolution, with the resulting size beside them.
+7.2 | open | not there, as 7.1  # 8791b240
+# DLSS only: its model ("preset") can be chosen.
+7.3 | open | not there, as 7.1  # 6a73081c
+# While one is on, internal resolution and your own edge smoothing are grey: it does both.
+7.4 | open | not there, as 7.1  # 475cafea
+# Menus, signs and texts are drawn at full size on top.
+7.5 | open | not there, as 7.1  # 5e871939
+# Look at the makers' pages before each release: always the newest version.
+7.6 | open | not there, as 7.1  # 90df442a
+# Ship no file of the upscalers' makers, neither program nor library. A part that nobody could try on a fitting card is offered as "Beta".
+7.7 | open | no file of the makers of graphics cards is in the package (check_release.py)  # 993c8eea
+# Before every release check recomplauncher.json with exactly the archive you upload: python kit/tools/check_easy_setup.py --online THE_ZIP. It uses the
+9.1 | open | check_easy_setup.py on the finished archive before publishing  # c6ab461f
+# "opens": "game" beside program in start, if Play goes straight into the game.
+9.2 | open | made by the toolkit; not tried in RecompLauncher itself  # 564b2d1f
+# After the release: their developer hub, "Check Your File". The Easy Setup tag appears once their site has read the release, which can take a day.
+9.3 | open | to be looked at after the release  # 79d791a9
+# One real try in the launcher: the finished archive, from "Add to Library" to the first picture.
+9.4 | open | not done yet  # f0f35d1f
+# The launcher keeps a game's data in recompdata inside its folder. Use the same folder in your own setup, or a copy that is already set up is asked to 
+9.5 | open | the toolkit uses recompdata  # 88387a1f
+# Trophies: send the game's own list right after hello (native_list in kit/runtime/src/launcher_channel.), start the game once from the launcher, then m
+9.6 | open | not tried with RecompLauncher  # 4837427c

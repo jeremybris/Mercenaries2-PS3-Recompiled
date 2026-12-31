@@ -1,0 +1,7 @@
+; Plays a game of its own; the invitation comes; pause, VIEW INVITATIONS, leaves its game and joins
+EA\.BIK | 2 | *0:start,1.5:cross
+SHELL_MAINMENU\.BIK | 4 | 0:cross
+TXN=GetRankedStats stats | 2 | 0:cross,2:up,3:cross
+sends an invitation | 3 | 0:start,4:cross,6:up,7:cross
+DIALOG [0-9]+: .*invites | 2 | 0:cross,4:up,5:cross
+GDAT 0 TID | 6 | 0:cross,6:cross

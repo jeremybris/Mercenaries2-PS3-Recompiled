@@ -1,0 +1,31 @@
+# What the port does, and what is known about the game
+
+Version 0.1.0. Addresses are those of the North American disc (BLUS30056, version 1.00). What was tried was tried in short runs on one PC with an Intel Arc B390.
+
+## What the game is made of
+- 39,676 PowerPC functions and 42 SPU programs, all translated, nothing unsupported. 30 of the SPU programs are raw images without a header, started by the game's own job system: [SPU_JOBS.md](SPU_JOBS.md), `images.txt`.
+- Of the console's libraries only libsre is translated; the rest is the toolkit's.
+- The menus are Scaleform films. "Recomp" is added to them in memory (`src/gamemenu.cpp`, scripts in `src/film`); nothing on the disc is changed.
+- The functions of the game that the port takes over stand in `hooks.txt`, each with its reason. After a change there the game has to be translated again (`tools/build.sh` does it).
+
+## Seen working
+- The first mission from the boat to the gate, played by a script; saves; the menus.
+- 60 frames a second on the water, 40 to 58 on land.
+- **120 frames a second** at the right speed (`src/framerate.cpp`): the game's clock rounds each picture up to whole display signals and takes 60 of them a second for granted, so it is told the true rate. About 15 places that count pictures instead of time are cured. Measured on the water only; on foot, in cars and in fights 120 was not checked.
+- **Pacing:** the game waits for whole display signals, so a picture that was a little late waited for the next one. It gets four short signals for each picture now.
+- **HDR** (`gpu::scene_tone` of the toolkit): the scene is a picture with floats; its last draw is made a second time without cutting off at white. Measured with a pretended display.
+- **Split-screen** (`src/splitscreen.cpp`, `src/shape.cpp`): two copies of the program, joined by the game's own co-op; for the player one window. Player 2's saves lie in a folder of their own, `user/player2`. While two play, 60 frames a second is the most.
+- **Online co-op** (`src/ea_service.cpp`, `src/online.cpp`): the program itself answers what EA's servers used to answer, and the copies talk straight to each other over UDP 27856. No server is contacted. Quick match, custom match, friends lobby and invitations were seen between two copies on one PC. Everybody who finds the host may come in, also when the game says "Friends", unless it is set to invitation only. A host name can be written into `user/online.ini`; it is looked up through the PC's name server.
+- **Vibration** (`src/shakes.cpp`): behind the three functions with which the signs on the screen watch bullets, health and the vehicle's health.
+
+## Known and not cured
+- The keyboard has no layout for this game: the names under `[keys]` and `[buttons]` in `user/settings.ini` are the toolkit's, made for another game.
+- Internal resolutions below 100 % would change nothing, so they are not offered.
+- Above 60 frames a second homing missiles turn up to 8 % too slowly, and some bursts of effects start closer together.
+- The first time a new place is seen the picture can stop for a moment, while the graphics driver makes what it needs. `states.inc` holds what was learned so far.
+- Guns whose number of bullets never goes down do not vibrate.
+- The game's hints keep the names of the buttons when R1/R2 and L1/L2 are swapped.
+- What two copies say to each other is not encrypted.
+
+## Not tried
+Everything after the gate of the first mission, 120 frames a second on foot, in cars and in fights, long play, aircraft and tanks, two real PCs, a real HDR display, vibration in a real controller, updates and downloadable content, graphics cards of other makers.

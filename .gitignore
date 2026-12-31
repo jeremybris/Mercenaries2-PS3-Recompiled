@@ -1,0 +1,36 @@
+# Nothing of the game, of the console's system or made from them may ever get in here
+exe/
+generated/
+build/
+game/
+analysis/
+user/
+updates or DLC/
+dist/
+*.iso
+*.pkg
+*.self
+*.sprx
+*.prx
+*.elf
+*.spu.bin
+*.tmxf
+*.exe
+last game.log*
+__pycache__/
+launcher/packaging/guide/out/
+tape*.txt
+*.BIN
+*.pic
+*.PUP
+*.edat
+*.sdat
+*.rap
+*.psarc
+tmx_code.dll
+*.dmp
+*.pdb
+*.obj
+*.pyc
+recompdata/
+last run.txt

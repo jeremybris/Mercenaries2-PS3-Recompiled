@@ -1,0 +1,5 @@
+; Hosts alone, drives, pauses for 12 s, goes on: does the world stand still?
+EA\.BIK | 2 | *0:start,1.5:cross
+SHELL_MAINMENU\.BIK | 4 | 0:cross
+TXN=GetRankedStats stats | 2 | 0:cross,2:up,3:cross
+PENT 0 | 12 | 0:cross/5,3:start,15:start

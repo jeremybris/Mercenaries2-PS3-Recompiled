@@ -1,3 +1,5 @@
+NEW: Play the entire campaign in co-op (requires a good computer).
+
 # Mercenaries 2: World in Flames (PlayStation 3), native PC port
 
 An unofficial Windows build of the PlayStation 3 game (North America, BLUS30056), made by static recompilation with the

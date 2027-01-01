@@ -1,6 +1,6 @@
 # What the port does, and what is known about the game
 
-Version 0.1.4. Addresses are those of the North American disc (BLUS30056, version 1.00). What was tried was tried in short runs on one PC with an Intel Arc B390.
+Version 0.1.5. Addresses are those of the North American disc (BLUS30056, version 1.00). What was tried was tried in short runs on one PC with an Intel Arc B390.
 
 ## What the game is made of
 - 39,676 PowerPC functions and 42 SPU programs, all translated, nothing unsupported. 30 of the SPU programs are raw images without a header, started by the game's own job system: [SPU_JOBS.md](SPU_JOBS.md), `images.txt`.
@@ -62,3 +62,13 @@ Everything after the gate of the first mission, 120 frames a second on foot, in 
 
 - The toolkit's input layer reads them with SDL 3. New: if SDL does not start, or sees no controller for two seconds although Windows' XInput has one, XInput serves until SDL sees one. The log says which way is used. Tested with made-up controllers only.
 - The toolkit's motion values changed too: all four directions, and sideways tilt the right way round. This port was not tried with them.
+
+## Falling through the world (0.1.5)
+
+- **Report (v0.1.3, 120 pictures a second, a handheld PC):** the player fell through the world. The log shows no cause, only that there was little to draw for about a minute.
+- **Found in the game:** what comes near the player is woken in a queue, one turn in each picture (3D3B28). The first one that is not ready is given up after 32 turns if nothing is being read, else after 2048 (count 1A42BF8, limit 0x800), and nobody asks for it again while the player stays near. At 120 pictures a second that is 0.27 s and 17 s, on the console 1.07 s and 68 s. Pieces of ground are in this queue; one that is missing has no collision. The coarse ground has none either.
+- **And there is no net:** the game's own height of -2048 is only for things, and a fall hurts only who lands.
+- **Done (`src/ground.cpp`):** turns count every 1/30 s; what was given up is asked for again after 1, 2, 4 ... 32 s; whoever is below loaded ground for a second with nothing solid under them is put back (on foot and in a vehicle; with two players nobody's vehicle). Where no ground is loaded nobody is moved, it may be the open sea. The log tells each of these steps.
+- **Shown in short hidden runs:** with slowed reading (`TMX_SLOW_READ=40@45`) and a flight over the map (`TMX_FLY=250`) the player falls through missing ground and, as the game does it (`TMX_COUNT_PICTURES=1 TMX_NO_NET=1`), falls on below it; now they are put back. With everything given up (`TMX_GIVE_UP=2`) the ground stays away for good in the game's own way. 30, 60 and 120 pictures a second and two joined copies: no false rescue.
+- **Not shown:** that this was the reporter's cause. Not tried: films, parachutes, caves, long play.
+- **Also seen:** if the game is closed while it copies its files at the very first start, the next start stops (cellGameDataExitBroken); seen once, in a test. Deleting `user/dev_hdd0/game/BLUS30056` should make it copy anew (not tried). Not cured.

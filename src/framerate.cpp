@@ -23,6 +23,7 @@ static u32 true_rate() { const u32 r = rate_now(); return r ? r : RATE_MOST; }  
 void rate_changed(u32 fps) { const u32 rate = fps ? fps : RATE_MOST; rate_by_signal = rate > OWN || (rate == OWN && fine(rate) > 1); signals_a_second = rate_by_signal ? rate * fine(rate) : 0; }      // below 60 the kit holds the pictures, and the signal is the console's
 // Does the game load, or stand in its main menu? It loads a piece in each picture: held at 60 pictures a second player 2 came in 13 s later
 static bool loads(const u8* m) { const u32 game = ld32(m + 0x19B7288); if (!game) return true; const u32 now = ld32(m + game + 4); for (u32 s : { 0u, 0x51BFF7B1u, 0x38929BF7u, 0x20BC86EAu, 0x96FB0F27u, 0x05CE7A0Cu, 0x7E289119u, 0x9B7AD367u }) if (now == s) return true; return false; }
+bool game_loads(const u8* m) { return loads(m); }
 static void set_clock(u8* m) {
     static u32 before = OWN, was[4]; static constexpr u32 AT[4] = { 12, 16, 20, 24 }; const u32 rate = rate_by_signal ? std::max(OWN, true_rate()) : OWN, n = rate_by_signal ? fine(rate) : 1, signals = rate * n;
     if (signals == before) return;

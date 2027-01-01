@@ -1,5 +1,5 @@
 Mercenaries 2: World in Flames (PlayStation 3) - PC version
-Version 0.1.4, an early version
+Version 0.1.5, an early version
 
 WHAT THIS IS
 This program makes a PC version of the game out of your own copy.
@@ -115,6 +115,8 @@ IF SOMETHING GOES WRONG
 - The title says "Press START button" and no button helps, but a film starts
   after about a minute: a file is missing in your copy. This version goes on
   without most files. Look whether you have started an older one.
+- You fall through the ground: wait a few seconds, this version puts you back
+  when the ground has been loaded. If it does not, send a report, see below.
 - A controller does nothing at all: connect it before you start the game, and
   close other programs that change controllers. Then send a report, see below.
 - A virus scanner stops the setup: the setup makes a new program file on your

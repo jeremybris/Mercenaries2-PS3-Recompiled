@@ -1,6 +1,6 @@
 # What the port does, and what is known about the game
 
-Version 0.1.3. Addresses are those of the North American disc (BLUS30056, version 1.00). What was tried was tried in short runs on one PC with an Intel Arc B390.
+Version 0.1.4. Addresses are those of the North American disc (BLUS30056, version 1.00). What was tried was tried in short runs on one PC with an Intel Arc B390.
 
 ## What the game is made of
 - 39,676 PowerPC functions and 42 SPU programs, all translated, nothing unsupported. 30 of the SPU programs are raw images without a header, started by the game's own job system: [SPU_JOBS.md](SPU_JOBS.md), `images.txt`.
@@ -44,10 +44,15 @@ Everything after the gate of the first mission, 120 frames a second on foot, in 
 - "Get what is missing" downloads RPCS3 from its makers and the system software from Sony. Tried for real: both files came whole, and the installation made from them has the same decrypted files as one made with an RPCS3 that was there.
 - The downloads stay in the folder `Downloaded`, unless the game is installed in the same folder.
 
-## A title that no button gets past (0.1.3)
+## A title that no button gets past (0.1.3, 0.1.4)
 
 - The game looks for 14 files before its menu (411B20, 412878). With one missing, 35FBC0 never answers the title, and nothing is said about it. A player's copy had no `AUDIOS/VO_STREAM.ENGLISH.PWS`.
-- `needed` in `game.txt` names them. The setup and every start refuse a copy without one and name the file.
+- 0.1.3 refused a copy without one of them. Since 0.1.4 (`game.txt`, [disc]) the game gets something in place of 11 of them, and the setup only says so: `borrowed` is another file of the disc (`VO_STREAM.RUSSIAN.PWS` is the English one byte for byte; `FRENCH.WAD` and others for `ENGLISH.WAD`), `blank` is a file of the right length full of zeros (icons, music, voices). Nothing is written to the player's copy.
+- Still refused (`needed`): a copy without `VZ.WAD`, `SHELL.WAD` or `LOADING.WAD`, the game itself (with zeros it crashes), or without `SHADERS.BIN`, which is not one of the 14: without it the game ends at once.
+- An empty file in place of a missing one is not right: "Installing Game Data" then never ends. Silent MP3 in place of the music is not right either: the way into the first mission never ends.
+- Zeros cannot be decoded, and the sound library says so for each piece (6475C0, what = 5). If the game has just closed that voice, the message has no owner, and the game crashed: seen once in about seven short runs. `own_sound_tells` (`src/game.cpp`) leaves it out. After that six runs of six went well, and the message came in one of them.
+- After a change from an incomplete copy to a whole one (or back) the game would call its installed data broken and end. The port deletes the installed files then, and the game installs them again. Saved games are not touched.
+- `EA.BIK` and `PANDEMIC.BIK` (the two logos) are not among the 14. Without them the game goes straight to the title, and a button works there. With no film at all (the whole folder `MOVIES` missing) a short run reached the first mission too.
 - Some programs that make a disc image write `VO_STREAM_ENGLISH.PWS` into its first list of names. The setup now takes the right name from the second list.
 - Shown by `tools/pad_discs.sh`, which needs folders with parts of the disc left out.
 - The log names the first button of each controller.

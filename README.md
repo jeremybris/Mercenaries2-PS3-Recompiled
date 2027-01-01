@@ -80,8 +80,9 @@ the port in the router afterwards. What the two PCs say to each other is not enc
 ### If something goes wrong
 
 - **The title says "Press START button" and no button helps**, but a film starts after about a minute and a button ends it: a
-  file is missing, or has a wrong name in the disc image. Set the game up again with 0.1.3 or newer. If it names a file, copy
-  your disc again.
+  file is missing in your copy of the disc. Use 0.1.4 or newer: it goes on without most files.
+- **The setup says that the copy is not complete, but the game can be played**: you can go on. It names the files. What is in
+  them is missing in the game, for example the music or the voices. For the whole game, copy your disc again.
 - **To report a fault**, play until it happens and close the game. Then click the address bar of the game's folder, type `cmd`,
   press Enter, and type `"Mercenaries 2.exe" --report`. It saves a file with logs and settings, without your name and
   folders. Nothing is sent: attach the file to an [issue](https://github.com/jeremybris/Mercenaries2-PS3-Recompiled/issues).

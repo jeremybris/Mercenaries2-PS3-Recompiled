@@ -1,6 +1,6 @@
 # What the port does, and what is known about the game
 
-Version 0.1.1. Addresses are those of the North American disc (BLUS30056, version 1.00). What was tried was tried in short runs on one PC with an Intel Arc B390.
+Version 0.1.2. Addresses are those of the North American disc (BLUS30056, version 1.00). What was tried was tried in short runs on one PC with an Intel Arc B390.
 
 ## What the game is made of
 - 39,676 PowerPC functions and 42 SPU programs, all translated, nothing unsupported. 30 of the SPU programs are raw images without a header, started by the game's own job system: [SPU_JOBS.md](SPU_JOBS.md), `images.txt`.
@@ -37,3 +37,9 @@ Everything after the gate of the first mission, 120 frames a second on foot, in 
 - Measured with the same recorded input, hidden, one to one and a quarter minutes, as if no scene were known: before, 247 pipelines made while pictures waited, 20.8 seconds in all; after, none, 0.18 seconds in all, the longest wait 48 ms.
 - The setup step takes 30 to 58 seconds once. A graphics card without `VK_EXT_graphics_pipeline_library` still waits at first sight.
 - Test: `python tests/shader_file.py`.
+
+## The setup and RPCS3 (0.1.2)
+
+- Under a missing RPCS3 stands a line to choose the `rpcs3.exe` that is on the PC already. With the system software installed in it, `PS3UPDAT.PUP` is not asked for.
+- "Get what is missing" downloads RPCS3 from its makers and the system software from Sony. Tried for real: both files came whole, and the installation made from them has the same decrypted files as one made with an RPCS3 that was there.
+- The downloads stay in the folder `Downloaded`, unless the game is installed in the same folder.

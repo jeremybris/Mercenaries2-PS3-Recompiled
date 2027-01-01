@@ -1,5 +1,5 @@
 Mercenaries 2: World in Flames (PlayStation 3) - PC version
-Version 0.1.1, an early version
+Version 0.1.2, an early version
 
 WHAT THIS IS
 This program makes a PC version of the game out of your own copy.
@@ -13,7 +13,16 @@ WHAT YOU NEED
   a folder with PS3_GAME in it.
 - RPCS3 with the PS3 system software. This version was made with system
   software 4.93. The setup uses RPCS3 once, to decrypt the program of the
-  game. It works in a folder of its own and changes nothing in your RPCS3.
+  game. There are two ways:
+  - You have RPCS3 already: choose its rpcs3.exe in the setup. If the system
+    software is installed in it, you do not need PS3UPDAT.PUP. If not,
+    "Get what is missing" downloads only that, from Sony, 197 MB. The setup
+    works in a folder of its own and changes nothing in your RPCS3.
+  - You do not have it: press "Get what is missing" in the setup. It downloads
+    RPCS3 from its makers and the system software from Sony, 232 MB in all.
+    If the button is not there, your Windows cannot unpack RPCS3: get it from
+    rpcs3.net, unpack it with a program for .7z files, and choose its
+    rpcs3.exe.
   Instead of RPCS3 you can choose a folder with the decrypted files EBOOT.elf,
   libsre.prx and flashMP3.pic.
 - A controller. The keyboard has no layout made for this game yet.
@@ -32,10 +41,14 @@ HOW TO SET IT UP
 2. Put your copy of the game and RPCS3 into the same folder, if you like.
    Then the setup finds them by itself.
 3. Start "Mercenaries 2.exe".
-4. The window shows what was found and what is missing. Press the button when
-   everything is there.
+4. The window shows what was found and what is missing. If RPCS3 or the
+   system software is missing, press "Get what is missing", or choose the
+   rpcs3.exe that you have. Press "Install" when everything is there.
 5. Wait. The program of the game is translated and compiled on your PC. You
    can stop it. The next time it goes on from there.
+6. What "Get what is missing" has brought lies in the folder "Downloaded"
+   (232 MB). After the setup you can delete that folder. The setup keeps an
+   RPCS3 of its own in the folder of the game.
 Then the game starts. The next time it starts at once. At its first start the
 game installs its own data, as on the console.
 

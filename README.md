@@ -36,7 +36,7 @@ Arc B390, and downloadable content. The picture stays 16:9.
 You need Windows 10 or 11, a processor with AVX2, a graphics card with Vulkan 1.3, about 16 GB of free space, and:
 
 - your own copy of **Mercenaries 2: World in Flames, BLUS30056**, decrypted: a disc image (.iso), or a folder with `PS3_GAME` in it
-- your own [RPCS3](https://rpcs3.net) with the PS3 system software. It is used once, to decrypt the game's program
+- [RPCS3](https://rpcs3.net) with the PS3 system software. It is used once, to decrypt the game's program. Choose the `rpcs3.exe` you have (with the system software installed in it you do not need `PS3UPDAT.PUP`), or let the setup download both with "Get what is missing", from RPCS3's makers and from Sony
 
 Then:
 

@@ -10,9 +10,9 @@ The port's own code, art and icon ........ GPL-3.0                              
 with one more permission for DLSS, XeSS and FSR                                         GPL-3.0-additional-permission.txt
 
 The source code of this version, which you may use, change and pass on under that licence:
-  the port ............................... https://github.com/jeremybris/Mercenaries2-PS3-Recompiled (tag v0.1.1)
+  the port ............................... https://github.com/jeremybris/Mercenaries2-PS3-Recompiled (tag v0.1.2)
   the toolkit it is built with ........... https://github.com/jeremybris/ps3-porting-playbook
-                                           at commit 414e8dd194ad7f9b02306e42096fbecf50ab1563
+                                           at commit 6dc3d6592d214381498047ae1c34ca1a399e42a1
                                            Copyright (C) 2026 Simon3Sarkis and contributors
 
 The setup window, the pause menu, the mouse pointer and the performance overlay come
@@ -46,5 +46,6 @@ Next to them:
 No code of others, but knowledge: how the game's online messages are meant was partly read in
 github.com/loganw234/Mercenaries2 (MIT, by loganw234), a server for the PC version of the game.
 
-Not included, but used if you choose it in the setup: your own RPCS3 (GPL 2.0), which decrypts the
-program of your own copy. Nothing of RPCS3 is in this port.
+Not included: RPCS3 (GPL 2.0), which decrypts the program of your own copy, and the PS3 system
+software (Sony's terms). The setup uses the ones you have, or downloads them from their makers when
+you press "Get what is missing". Nothing of them is in this port.

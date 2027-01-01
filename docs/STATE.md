@@ -1,6 +1,6 @@
 # What the port does, and what is known about the game
 
-Version 0.1.5. Addresses are those of the North American disc (BLUS30056, version 1.00). What was tried was tried in short runs on one PC with an Intel Arc B390.
+Version 0.1.6. Addresses are those of the North American disc (BLUS30056, version 1.00). What was tried was tried in short runs on one PC with an Intel Arc B390.
 
 ## What the game is made of
 - 39,676 PowerPC functions and 42 SPU programs, all translated, nothing unsupported. 30 of the SPU programs are raw images without a header, started by the game's own job system: [SPU_JOBS.md](SPU_JOBS.md), `images.txt`.
@@ -71,4 +71,4 @@ Everything after the gate of the first mission, 120 frames a second on foot, in 
 - **Done (`src/ground.cpp`):** turns count every 1/30 s; what was given up is asked for again after 1, 2, 4 ... 32 s; whoever is below loaded ground for a second with nothing solid under them is put back (on foot and in a vehicle; with two players nobody's vehicle). Where no ground is loaded nobody is moved, it may be the open sea. The log tells each of these steps.
 - **Shown in short hidden runs:** with slowed reading (`TMX_SLOW_READ=40@45`) and a flight over the map (`TMX_FLY=250`) the player falls through missing ground and, as the game does it (`TMX_COUNT_PICTURES=1 TMX_NO_NET=1`), falls on below it; now they are put back. With everything given up (`TMX_GIVE_UP=2`) the ground stays away for good in the game's own way. 30, 60 and 120 pictures a second and two joined copies: no false rescue.
 - **Not shown:** that this was the reporter's cause. Not tried: films, parachutes, caves, long play.
-- **Also seen:** if the game is closed while it copies its files at the very first start, the next start stops (cellGameDataExitBroken); seen once, in a test. Deleting `user/dev_hdd0/game/BLUS30056` should make it copy anew (not tried). Not cured.
+- **First copy interrupted (cured in 0.1.6):** if the game was closed while it copied its files at the very first start, each later start stopped (cellGameDataExitBroken). Now the toolkit does what the console tells the player to do: when the game calls its data broken, the copied files are deleted and the game copies them again, once in a start. Saves and files that the game made itself stay; a folder with an installed update is not touched. Seen in short hidden runs: closed after the pictures, in the middle of VZ.WAD and in the middle of the sound files; the next start copied anew and reached the main menu, the start after that deleted nothing, and the first mission ran on repaired data. If the copy of the disc itself is damaged so that the game never accepts it, each start copies again and then stops as before.

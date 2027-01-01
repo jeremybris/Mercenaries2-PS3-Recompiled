@@ -83,6 +83,8 @@ the port in the router afterwards. What the two PCs say to each other is not enc
   file is missing in your copy of the disc. Use 0.1.4 or newer: it goes on without most files.
 - **The setup says that the copy is not complete, but the game can be played**: you can go on. It names the files. What is in
   them is missing in the game, for example the music or the voices. For the whole game, copy your disc again.
+- **The game stops at every start, after it was closed during its very first start**: use 0.1.6 or newer. It deletes the
+  half-finished copy of its files and makes it again. Your saves stay.
 - **You fall through the ground**: use 0.1.5 or newer. It waits longer for ground that is still being loaded, and puts you back if you
   fall below the world. If it happens all the same, send a report: the log now says what was missing.
 - **To report a fault**, play until it happens and close the game. Then click the address bar of the game's folder, type `cmd`,

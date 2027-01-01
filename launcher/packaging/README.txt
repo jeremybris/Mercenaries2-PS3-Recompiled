@@ -1,5 +1,5 @@
 Mercenaries 2: World in Flames (PlayStation 3) - PC version
-Version 0.1.2, an early version
+Version 0.1.3, an early version
 
 WHAT THIS IS
 This program makes a PC version of the game out of your own copy.
@@ -10,7 +10,8 @@ WHAT YOU NEED
 - Your own copy of Mercenaries 2: World in Flames for PlayStation 3, the North
   American edition. BLUS30056 stands on the disc and on the box. Other
   editions do not work. The copy has to be decrypted: a disc image (.iso), or
-  a folder with PS3_GAME in it.
+  a folder with PS3_GAME in it. It has to be whole: if a file is missing that
+  the game needs, the setup names it, and you have to copy the disc again.
 - RPCS3 with the PS3 system software. This version was made with system
   software 4.93. The setup uses RPCS3 once, to decrypt the program of the
   game. There are two ways:
@@ -106,6 +107,12 @@ WHAT WORKS AND WHAT DOES NOT
 IF SOMETHING GOES WRONG
 - "This disc image is encrypted": your copy has to be decrypted first.
 - "The copy is damaged or not complete": copy your disc again.
+- The title says "Press START button" and no button helps, but a film starts
+  after about a minute: a file is missing, or has a wrong name in the disc image. Set
+  the game up again with this version. If it names a file, copy your disc
+  again.
+- A controller does nothing at all: connect it before you start the game, and
+  close other programs that change controllers. Then send a report, see below.
 - A virus scanner stops the setup: the setup makes a new program file on your
   PC, and some scanners do not like that. Read what the scanner says and
   decide for yourself.

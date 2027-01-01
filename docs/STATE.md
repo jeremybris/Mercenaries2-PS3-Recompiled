@@ -1,6 +1,6 @@
 # What the port does, and what is known about the game
 
-Version 0.1.2. Addresses are those of the North American disc (BLUS30056, version 1.00). What was tried was tried in short runs on one PC with an Intel Arc B390.
+Version 0.1.3. Addresses are those of the North American disc (BLUS30056, version 1.00). What was tried was tried in short runs on one PC with an Intel Arc B390.
 
 ## What the game is made of
 - 39,676 PowerPC functions and 42 SPU programs, all translated, nothing unsupported. 30 of the SPU programs are raw images without a header, started by the game's own job system: [SPU_JOBS.md](SPU_JOBS.md), `images.txt`.
@@ -43,3 +43,17 @@ Everything after the gate of the first mission, 120 frames a second on foot, in 
 - Under a missing RPCS3 stands a line to choose the `rpcs3.exe` that is on the PC already. With the system software installed in it, `PS3UPDAT.PUP` is not asked for.
 - "Get what is missing" downloads RPCS3 from its makers and the system software from Sony. Tried for real: both files came whole, and the installation made from them has the same decrypted files as one made with an RPCS3 that was there.
 - The downloads stay in the folder `Downloaded`, unless the game is installed in the same folder.
+
+## A title that no button gets past (0.1.3)
+
+- The game looks for 14 files before its menu (411B20, 412878). With one missing, 35FBC0 never answers the title, and nothing is said about it. A player's copy had no `AUDIOS/VO_STREAM.ENGLISH.PWS`.
+- `needed` in `game.txt` names them. The setup and every start refuse a copy without one and name the file.
+- Some programs that make a disc image write `VO_STREAM_ENGLISH.PWS` into its first list of names. The setup now takes the right name from the second list.
+- Shown by `tools/pad_discs.sh`, which needs folders with parts of the disc left out.
+- The log names the first button of each controller.
+- Another sign of it: after about a minute the demonstration film starts, a button ends it, and START does nothing again. With the whole disc the same presses reach the main menu.
+
+## Controllers (0.1.3)
+
+- The toolkit's input layer reads them with SDL 3. New: if SDL does not start, or sees no controller for two seconds although Windows' XInput has one, XInput serves until SDL sees one. The log says which way is used. Tested with made-up controllers only.
+- The toolkit's motion values changed too: all four directions, and sideways tilt the right way round. This port was not tried with them.

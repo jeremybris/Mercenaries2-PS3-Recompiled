@@ -77,6 +77,15 @@ game (Alt+Tab).
 the game's own privacy setting says Friends. Over the internet, set PRIVACY in the pause menu to Invitation Only, invite the other player, and close
 the port in the router afterwards. What the two PCs say to each other is not encrypted. Online play is off at first.
 
+### If something goes wrong
+
+- **The title says "Press START button" and no button helps**, but a film starts after about a minute and a button ends it: a
+  file is missing, or has a wrong name in the disc image. Set the game up again with 0.1.3 or newer. If it names a file, copy
+  your disc again.
+- **To report a fault**, play until it happens and close the game. Then click the address bar of the game's folder, type `cmd`,
+  press Enter, and type `"Mercenaries 2.exe" --report`. It saves a file with logs and settings, without your name and
+  folders. Nothing is sent: attach the file to an [issue](https://github.com/jeremybris/Mercenaries2-PS3-Recompiled/issues).
+
 ### With RecompLauncher
 
 The release carries a [recomplauncher.json](recomplauncher.json) for [RecompLauncher](https://recomplauncher.com). It has not been

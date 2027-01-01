@@ -6,4 +6,4 @@ ID_FONT_TITLE RCDATA LOOK_FONT
 1 VERSIONINFO
 FILEVERSION 0,1,0,0
 PRODUCTVERSION 0,1,0,0
-{ BLOCK "StringFileInfo" { BLOCK "040904b0" { VALUE "FileDescription", "Mercenaries 2 Configuration" VALUE "ProductName", "Mercenaries 2 (PC port)" VALUE "FileVersion", "0.1.2" VALUE "ProductVersion", "0.1.2" VALUE "OriginalFilename", "Configuration.exe" } } BLOCK "VarFileInfo" { VALUE "Translation", 0x409, 1200 } }
+{ BLOCK "StringFileInfo" { BLOCK "040904b0" { VALUE "FileDescription", "Mercenaries 2 Configuration" VALUE "ProductName", "Mercenaries 2 (PC port)" VALUE "FileVersion", "0.1.3" VALUE "ProductVersion", "0.1.3" VALUE "OriginalFilename", "Configuration.exe" } } BLOCK "VarFileInfo" { VALUE "Translation", 0x409, 1200 } }

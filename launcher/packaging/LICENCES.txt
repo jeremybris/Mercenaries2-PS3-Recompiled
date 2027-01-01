@@ -10,9 +10,9 @@ The port's own code, art and icon ........ GPL-3.0                              
 with one more permission for DLSS, XeSS and FSR                                         GPL-3.0-additional-permission.txt
 
 The source code of this version, which you may use, change and pass on under that licence:
-  the port ............................... https://github.com/jeremybris/Mercenaries2-PS3-Recompiled (tag v0.1.2)
+  the port ............................... https://github.com/jeremybris/Mercenaries2-PS3-Recompiled (tag v0.1.3)
   the toolkit it is built with ........... https://github.com/jeremybris/ps3-porting-playbook
-                                           at commit 6dc3d6592d214381498047ae1c34ca1a399e42a1
+                                           at commit 4b429a501134fe7dac271e42bb8685f7f02f9d50
                                            Copyright (C) 2026 Simon3Sarkis and contributors
 
 The setup window, the pause menu, the mouse pointer and the performance overlay come

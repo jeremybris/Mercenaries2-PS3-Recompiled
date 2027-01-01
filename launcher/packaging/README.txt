@@ -1,5 +1,5 @@
 Mercenaries 2: World in Flames (PlayStation 3) - PC version
-Version 0.1.6, an early version
+Version 0.1.7, an early version
 
 WHAT THIS IS
 This program makes a PC version of the game out of your own copy.
@@ -67,7 +67,7 @@ SETTINGS AND SAVED GAMES
   They stay when you install a new version.
 - Saved games of player 2 in split-screen: in recompdata\user\player2 in the
   folder of the game.
-- To quit: the game's own menu, or Alt+F4.
+- To quit: QUIT in the main menu, or Alt+F4.
 
 TWO PLAYERS ON ONE PC
 In a level, press START on a second controller. After about half a minute

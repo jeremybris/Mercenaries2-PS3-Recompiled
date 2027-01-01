@@ -14,6 +14,7 @@
 #include "splitscreen.h"
 #include "../../launcher/src/pc_settings.h"                              // the kit's, found from its runtime/src
 #include <algorithm>
+#include <array>
 #include <atomic>
 #include <cmath>
 #include <cstring>
@@ -116,6 +117,7 @@ static void call_film(Ppu& c, u8* m, u32 film, const char* name, const std::vect
 static void send_row(Ppu& c, u8* m, u32 film, u32 i) { const Row& r = table()[i]; call_film(c, m, film, "_root.rcSet", { { true, (double)i, "" }, { false, 0, r.label }, { false, 0, shown(r) }, { false, 0, help(r) }, { true, bar(r), "" } }); }
 static TM_FUNC(own_says) {                                            // PgGuiFSCommandHandler::Callback(this, film, command, argument)
     const char* command = (const char*)m + (u32)c.r[5]; if (strcmp(command, "Recomp")) return film_says(c, m);
+    if (c.r[6] && string_at((u32)c.r[6], 64) == "quit") { const HWND w = gpu::window(); log("menu: the player quits%s", w ? "" : ", but there is no window"); if (w && !split::second()) PostMessageW(w, WM_CLOSE, 0, 0); return; }      // the same way as Alt+F4: the kit waits for a save that is being written
     const u32 film = (u32)c.r[4]; const std::string s = c.r[6] ? string_at((u32)c.r[6], 64) : ""; if (traced() && s != "state") log("menu: the film says %s", s.c_str()); u32 row; int way; const u32 n = (u32)table().size() - (split::in_shell(m) ? 1 : 0);      /* the last row, Player 2, only while a game runs */
     if (s == "open") { call_film(c, m, film, "_root.rcCount", { { true, (double)n, "" } }); for (u32 i = 0; i < n; i++) send_row(c, m, film, i); }
     else if (s == "state") { static std::string told; if (n < table().size() || told == split::state()) return; told = split::state(); send_row(c, m, film, n - 1); }      // twice a second from the pause menu: this row changes by itself
@@ -140,6 +142,59 @@ static void add_piece(std::vector<u8>& o, u32 rgb) {
     for (const auto [down, by] : { std::pair{ 0u, SIDE }, { 1u, SIDE }, { 0u, 0u - SIDE }, { 1u, 0u - SIDE } }) { bits(3, 2); bits(10, 4); bits(0, 1); bits(down, 1); bits(by, 12); } bits(0, 6); whole(); add_tag(o, 2, s);
     std::vector<u8> c; add(c, PIECE, 2); add(c, 1, 2); std::vector<u8> put{ 6 }; add(put, 1, 2); add(put, PIECE_SHAPE, 2); put.push_back(0); add_tag(c, 26, put); add(c, 1 << 6, 2); add(c, 0, 2); add_tag(o, 39, c);
 }
+// ---- QUIT in the main menu: a sixth name on the belt of bullets. The five of the game are pictures, strips of one texture of the player's film; ours is put together from their letters
+static constexpr u16 QUIT_PLAIN = 60002, QUIT_LIT = 60003, QUIT = 60004, LETTERS = 8, BELT = 150, EXTRAS = 148, EXTRAS_PLAIN = 144, EXTRAS_LIT = 147, EXTRAS_TEXT = 146;      // the last five: the game's own numbers
+struct Letter { double u, v, w, h, x, y, size = 1, turn = 0; };        // from the texture, pixels; where its middle goes, and turned by how many degrees
+static std::vector<Letter> quit_letters(double down) {                 // from CONTINUE, which lies there twice: dark with a light edge, and 50 lower light with a dark edge
+    std::vector<Letter> l; const auto put = [&](double u, double v, double w, double h, double x) { l.push_back({ u, v + down, w, h, x + w / 2 - 60, v + h / 2 - 38.5 }); };
+    put(133, 14, 12, 37, 0); put(178, 14, 23, 37, 12);                  // the left of C and the right of O: round and closed, with an edge on both sides
+    put(317, 14, 34, 37, 35); put(267, 14, 16, 37, 69); put(234, 14, 35, 13, 85); put(234, 27, 32, 24, 85);      // U, I, T; beside the foot of T begins the next letter of the game
+    l.push_back({ 266.5, 30 + down, 16.5, 20, 28.5 - 60, 43.5 - 38.5, 0.65, -45 }); return l;      // the foot of I, small and turned, makes a Q of the O
+}
+struct Bits { std::vector<u8> s; u32 held = 0, n = 0; void put(int v, u32 count) { while (count--) { held = held << 1 | ((u32)v >> count & 1); if (++n == 8) { s.push_back((u8)held); held = n = 0; } } } void whole() { while (n) put(0, 1); } void word(u32 v) { s.push_back((u8)v); s.push_back((u8)(v >> 8)); } };
+static void add_letters(std::vector<u8>& o, u16 shape, const std::vector<Letter>& l) {
+    struct Point { int x, y; }; std::vector<std::array<Point, 4>> at; int a = 99999, b = -99999, c = 99999, d = -99999; const auto cosine = [](const Letter& x) { return std::cos(x.turn * 3.14159265358979 / 180) * x.size; }; const auto sine = [](const Letter& x) { return std::sin(x.turn * 3.14159265358979 / 180) * x.size; };
+    for (auto& x : l) { std::array<Point, 4> p; const double k = cosine(x), s = sine(x); for (int i = 0; i < 4; i++) { const double h = (i == 1 || i == 2 ? 0.5 : -0.5) * x.w, v = (i > 1 ? 0.5 : -0.5) * x.h; p[i] = { (int)std::lround((x.x + h * k - v * s) * 20), (int)std::lround((x.y + h * s + v * k) * 20) }; a = std::min(a, p[i].x); b = std::max(b, p[i].x); c = std::min(c, p[i].y); d = std::max(d, p[i].y); } at.push_back(p); }
+    Bits t; t.word(shape); t.put(16, 5); for (int v : { a, b, c, d }) t.put(v, 16); t.whole(); t.s.push_back((u8)l.size());
+    for (auto& x : l) { const double k = cosine(x), s = sine(x), u = x.u + x.w / 2, v = x.v + x.h / 2; const auto fixed = [](double n) { return (int)std::lround(n * 20 * 65536); }; t.s.push_back(0x40); t.word(LETTERS); t.put(1, 1); t.put(22, 5); t.put(fixed(k), 22); t.put(fixed(k), 22); t.put(x.turn != 0, 1); if (x.turn != 0) { t.put(22, 5); t.put(fixed(s), 22); t.put(fixed(-s), 22); } t.put(16, 5); t.put((int)std::lround((x.x - u * k + v * s) * 20), 16); t.put((int)std::lround((x.y - u * s - v * k) * 20), 16); t.whole(); }
+    t.s.push_back(0); t.s.push_back(4 << 4);                           // no lines; four bits for the number of a filling
+    for (size_t i = 0; i < l.size(); i++) { const auto& p = at[i]; t.put(0b000101, 6); t.put(16, 5); t.put(p[0].x, 16); t.put(p[0].y, 16); t.put((int)i + 1, 4); for (int j = 0; j < 4; j++) { t.put(3, 2); t.put(14, 4); t.put(1, 1); t.put(p[(j + 1) % 4].x - p[j].x, 16); t.put(p[(j + 1) % 4].y - p[j].y, 16); } }
+    t.put(0, 6); t.whole(); add_tag(o, 22, t.s);
+}
+struct Tag { u32 at, body, n, code; };
+static std::vector<Tag> tags_of(const std::vector<u8>& t, u32 at, u32 end) {      // empty: it does not come out even
+    std::vector<Tag> v; while (at + 2 <= end) { const u32 h = le16(&t[at]); u32 n = h & 63, body = at + 2; if (n == 63) { if (at + 6 > end) return {}; n = le32(&t[at + 2]); body = at + 6; } if (n > end - body) return {}; v.push_back({ at, body, n, h >> 6 }); at = body + n; if (!(h >> 6)) break; } return at == end ? v : std::vector<Tag>{}; }
+static void add_sprite(std::vector<u8>& o, u16 id, u16 picture, bool with_text) {      // one picture; the lit one also has the game's unseen text, by whose length the shadow is measured
+    std::vector<u8> c; add(c, id, 2); add(c, 1, 2); std::vector<u8> p{ 6 }; add(p, 1, 2); add(p, picture, 2); p.push_back(0); add_tag(c, 26, p);
+    if (with_text) { p = { 0x26 }; add(p, 2, 2); add(p, EXTRAS_TEXT, 2); p.push_back(0); for (char x : std::string("text_txt")) p.push_back((u8)x); p.push_back(0); add_tag(c, 26, p); }
+    add(c, 1 << 6, 2); add(c, 0, 2); add_tag(o, 39, c);
+}
+static u32 matrix_bytes(const u8* p, u32 most) {                      // how long a matrix of a film is; 0: longer than `most`
+    u32 at = 0; const auto get = [&](u32 n) { u32 v = 0; while (n--) { if (at / 8 >= most) { at = 1 << 20; return 0u; } v = v << 1 | (p[at / 8] >> (7 - at % 8) & 1); at++; } return v; };
+    for (int i = 0; i < 2; i++) if (get(1)) at += 2 * get(5); at += 2 * get(5); const u32 n = (at + 7) / 8; return n <= most ? n : 0;
+}
+// The names of the main menu hang on a belt of bullets, and each follows its bullet by the bullet's name. Below EXTRAS the line with the help covers the belt, and above CONTINUE a bullet is free: so all five go up by one, and QUIT gets the
+// place of EXTRAS. The bullets get each other's names, the five names the angles of their new bullets, and QUIT is a copy of EXTRAS with other pictures. False: the film is not as expected, and nothing has changed
+static bool add_quit(std::vector<u8>& t, u32& at) {
+    static constexpr struct { u32 bullet, name; const char* called; } rows[] = { { 17, 26, "continuebullet_mc" }, { 15, 30, "newgamebullet_mc" }, { 13, 34, "loadgamebullet_mc" }, { 11, 38, "optionsbullet_mc" }, { 9, 42, "extrasbullet_mc" }, { 7, 44, "quitbullet_mc" } };
+    const u32 first = 8 + (5 + (t[8] >> 3) * 4 + 7) / 8 + 4; Tag belt{}, extras{}; for (const auto& x : [&] { std::vector<Tag> v; for (u32 p = first; p < at;) { const u32 h = le16(&t[p]); u32 n = h & 63, body = p + 2; if (n == 63) n = le32(&t[p + 2]), body = p + 6; v.push_back({ p, body, n, h >> 6 }); p = body + n; } return v; }()) if (x.code == 39 && x.n > 4) { if (le16(&t[x.body]) == BELT) belt = x; if (le16(&t[x.body]) == EXTRAS) extras = x; }
+    if (!belt.n || !extras.n) return false;
+    std::vector<u8> ours{ (u8)QUIT, (u8)(QUIT >> 8), t[extras.body + 2], t[extras.body + 3] }; int plain = 0, lit = 0;
+    for (auto& x : tags_of(t, extras.body + 4, extras.body + extras.n)) { const size_t to = ours.size(); ours.insert(ours.end(), t.begin() + x.at, t.begin() + x.body + x.n); if (x.code != 26 || x.n < 5 || !(t[x.body] & 2)) continue; u8* id = &ours[to + x.body - x.at + 3]; const u16 is = (u16)le16(id), be = is == EXTRAS_PLAIN ? (plain++, QUIT_PLAIN) : is == EXTRAS_LIT ? (lit++, QUIT_LIT) : is; id[0] = (u8)be; id[1] = (u8)(be >> 8); }
+    if (plain != 2 || lit != 1) return false;
+    const auto placed = [&](std::vector<u8>& o, u32 depth, u32 what, const std::vector<u8>& matrix, const std::string& called) { std::vector<u8> p{ 0x26 }; add(p, depth, 2); add(p, what, 2); p.insert(p.end(), matrix.begin(), matrix.end()); p.insert(p.end(), called.begin(), called.end()); p.push_back(0); add_tag(o, 26, p); };
+    std::vector<u8> made(t.begin() + belt.body, t.begin() + belt.body + 4); std::vector<u8> angle[6]; u32 rest = 0, bullets = 0, names = 0;
+    for (auto& x : tags_of(t, belt.body + 4, belt.body + belt.n)) {      // the first picture of the belt; what comes after it only moves things
+        if (x.code == 1) { rest = x.at; break; } const u8* p = &t[x.body]; const u32 depth = x.code == 26 && x.n > 5 ? le16(p + 1) : 0; int b = -1, n = -1; for (int i = 0; i < 6; i++) { if (depth && rows[i].bullet == depth) b = i; if (depth && rows[i].name == depth) n = i; }
+        if (b < 0 && n < 0) { made.insert(made.end(), t.begin() + x.at, t.begin() + x.body + x.n); continue; }
+        if ((*p & ~0x20) != 6) return false; const u32 long_ = matrix_bytes(p + 5, x.n - 5); if (!long_ || (*p & 0x20 && long_ + 6 > x.n)) return false; const u32 what = le16(p + 3);
+        if (b >= 0) { angle[b].assign(p + 5, p + 5 + long_); placed(made, depth, what, angle[b], rows[b].called); bullets++; continue; }
+        if (n > 4 || angle[n].empty() || !(*p & 0x20)) return false; placed(made, depth, what, angle[n], std::string((const char*)p + 5 + long_, x.n - 5 - long_ - 1)); names++;
+    }
+    if (!rest || bullets != 6 || names != 5) return false; placed(made, rows[5].name, QUIT, angle[5], "quit_btn"); made.insert(made.end(), t.begin() + rest, t.begin() + belt.body + belt.n);
+    std::vector<u8> o; add_letters(o, 60005, quit_letters(0)); add_letters(o, 60006, quit_letters(50)); add_sprite(o, QUIT_PLAIN, 60005, false); add_sprite(o, QUIT_LIT, 60006, true); add_tag(o, 39, ours); add_tag(o, 39, made);
+    const u32 old = belt.body + belt.n - belt.at; t.erase(t.begin() + belt.at, t.begin() + belt.at + old); t.insert(t.begin() + belt.at, o.begin(), o.end()); at += (u32)o.size() - old; return true;
+}
 // The film with our part in front of the end of its first picture; empty: not one of ours, or not as expected
 static std::vector<u8> with_ours(const u8* p, u32 size) {
     if (size < 32 || (memcmp(p, "CFX", 3) && memcmp(p, "GFX", 3))) return {}; const u32 bytes = le32(p + 4); const Film* f = nullptr; for (auto& x : films) if (x.bytes == bytes) f = &x; if (!f) return {};
@@ -154,7 +209,7 @@ static std::vector<u8> with_ours(const u8* p, u32 size) {
         if (code == 1) break; at = body + n;
     }
     if (!named || !plain || !value) { log("menu: the film %s is not as expected, Recomp is left out", f->name); return {}; }
-    std::vector<u8> ours, names; const auto name = [&](u16 id, const char* s) { add(names, id, 2); names.insert(names.end(), s, s + strlen(s) + 1); }; add(names, f->value ? 3 : 2, 2); name(PIECE, "rcBarPiece"); name(f->plain, "rcPlainRow"); if (f->value) name(f->value, "rcValueRow");
+    std::vector<u8> ours, names; if (!f->value && !split::second() && !add_quit(t, at)) log("menu: the belt of the main menu is not as expected, QUIT is left out"); const auto name = [&](u16 id, const char* s) { add(names, id, 2); names.insert(names.end(), s, s + strlen(s) + 1); }; add(names, f->value ? 3 : 2, 2); name(PIECE, "rcBarPiece"); name(f->plain, "rcPlainRow"); if (f->value) name(f->value, "rcValueRow");
     add_piece(ours, f->value ? 0x7AD8E8 : 0x0A1A1A);      /* red first: pale gold on the dark rows of the pause menu, dark on the main menu's paper */ add_tag(ours, 56, names); add_tag(ours, 12, std::vector<u8>(f->script, f->script + f->script_bytes)); t.insert(t.begin() + at, ours.begin(), ours.end());
     t[0] = 'G'; for (u32 i = 0; i < 4; i++) t[4 + i] = (u8)(t.size() >> 8 * i); log("menu: Recomp is in the film %s", f->name); return t;
 }

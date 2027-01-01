@@ -55,6 +55,7 @@ In the game: **Options, Recomp**, in the main menu and the pause menu. Changes w
 `Mercenaries 2 Configuration.exe` has the picture, sound and controller settings outside the game.
 
 The game starts in borderless fullscreen. Alt+Enter or F11 switches to a window.
+To quit: **QUIT** in the main menu, or Alt+F4.
 
 ### Two players on one PC
 

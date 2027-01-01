@@ -59,6 +59,7 @@ def rcFocus():
     _root.rcHelpLine(900, 'Resolution, frame rate and the other settings of the PC version.')
 
 def rcTick():
+    _root.rcQuitTick()
     _root.rcListen()
     _root.rcLater()
     o = _root.master_mc.options_mc
@@ -112,6 +113,81 @@ def rcHandle(k):
         _root.helpbar_mc.helpbarInside_mc.helpbarinside_2_mc.helpbar_text_inside_mc.helpbar_txt.text = _root.ShellTextArray[_root.rcLine][1]
     return True
 
+# QUIT, the sixth name on the belt, below EXTRAS. gamemenu.cpp puts it into the film
+def rcQuitTick():
+    b = _root.master_mc.bullets_mc
+    q = b.quit_btn
+    if q == None:
+        return
+    if _root.ShellTextArray[950] == None:
+        _root.ShellTextArray[950] = ['QUIT', 'Quit to the desktop.']
+    _root.connecting_mc._y = 38       # the line about the online service, 40 higher than in the game: CONTINUE has moved up to where it was
+    if _root.rcQuitOn == True and _root._currentframe != _root.rcQuitAt:      # an invitation took the player away
+        _root.rcQuitOn = False
+        q.gotoAndStop('_off')
+    q._x = b.quitbullet_mc._x
+    q._y = b.quitbullet_mc._y
+    q.shadow_mc.shadowinside_mc._width = 190
+    l = _root.mainListener
+    if l.onKeyDown != None and l.onKeyDown.rcOurs != True:      # the page has come anew
+        l.rcOld = l.onKeyDown
+        l.onKeyDown = _root.rcMainKey
+        _root.rcQuitOn = False
+        q.gotoAndStop('_off')
+    l = _root.errorListener
+    if l.onKeyDown != None and l.onKeyDown.rcOurs != True:
+        l.rcOld = l.onKeyDown
+        l.onKeyDown = _root.rcErrorKey
+
+def rcMainKey():
+    if _root.rcBusy == True:
+        return
+    _root.rcBusy = True
+    if _root.rcMainHandle(Key.getCode()) != True:
+        _root.mainListener.rcOld()
+    _root.rcBusy = False
+
+def rcMainHandle(k):
+    b = _root.master_mc.bullets_mc
+    if _root.ErrorPage == True or _root.TermsPage == True or b.quit_btn == None:
+        return False
+    if _root.rcQuitOn != True:
+        if _root.main_btnSelect == 5 and _root.rcDown(k):
+            _root.rcQuitOn = True
+            _root.rcQuitAt = _root._currentframe
+            b.profiles_btn.gotoAndPlay('_out')
+            b.quit_btn.gotoAndPlay('_over')
+            _root.soundClick()
+            _root.automaticScrolling(950, 30)
+            return True
+        return False
+    if _root.rcUp(k):
+        _root.rcQuitOn = False
+        b.quit_btn.gotoAndPlay('_out')
+        b.profiles_btn.gotoAndPlay('_over')
+        _root.soundClick()
+        _root.automaticScrolling(30, 950)
+    elif k == 13:
+        _root.soundSelect()
+        _root.onlineError('Quit', 'Do you want to quit the game and go back to the desktop?', 2, 'YES', 'NO', 'rcQuit', True)
+    return True
+
+# The game's own page for questions, NO chosen first. An answer to ours does not go to the game
+def rcErrorKey():
+    k = Key.getCode()
+    if _root.ErrorGoTo != 'rcQuit' or (k != 13 and k != 16):
+        _root.errorListener.rcOld()
+        return
+    if k == 13 and _root.ErrorDefault == 1:
+        _root.soundSelect()
+        geturl('FSCommand:Recomp', 'quit')
+        return
+    _root.soundCancel()
+    _root.ErrorGoTo = ''
+    _root.onlineErrorClose()
+
+rcMainKey.rcOurs = True
+rcErrorKey.rcOurs = True
 if _root.rcTurn == None:
     _root.rcTurn = 0
     _root.rcLine = 0

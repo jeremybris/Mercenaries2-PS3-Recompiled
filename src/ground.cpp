@@ -4,6 +4,11 @@
 // Then the game gives it up, and nobody asks for it again while the player stays near. On the console 32 turns are at least 1.07 s, at 120 pictures a second 0.27 s. A piece of ground that is given up has no picture and nothing to stand on.
 // So a turn counts only every 1/30 s here, and what was given up is asked for again. TMX_COUNT_PICTURES=1: as the game does it
 //
+// The same with the wait behind a loading screen (PgWaitForStreamingGameState, 3680A8), when the player leaves the villa or is taken elsewhere: it looks whether all is loaded after ten pictures. The player is moved 0.1 s after the wait began:
+// at 120 pictures a second ten of them are 0.08 s. If nothing else was being read just then, all seemed loaded before anything was asked for, and the player fell through a world that was not there (a player's log of 1 January 2027).
+// So these pictures too count only every 1/30 s, and once the player was moved the wait does not end while there is nothing under them, for some seconds at most.
+// TMX_COUNT_PICTURES=1 or TMX_SHORT_WAIT=1: as the game does it; TMX_SHORT_WAIT=2: and as if its pictures came without a delay, for tests: that player's fall
+//
 // And the game has no net: whoever falls below the world falls for ever (its height of -2048 is only for things, a fall hurts only who lands). So the player is put back where they last stood. TMX_NO_NET=1: as the game does it
 // For tests: TMX_TRACE_GROUND=1 says each second where the player is and how the queue waits; TMX_DROP=SECONDS puts the player below the ground so long after the level began; TMX_FLY=SPEED carries the player over the map; TMX_GIVE_UP=1: the first waiting thing of each second is given up at once, 2: every one
 #include "game.h"
@@ -40,7 +45,7 @@ enum { PLACE = 0, HEIGHT = 0x20, FROM = 0x30, TO = 0x40, HIT = 0x50, SPEED = 0xA
 
 // ---- the queue
 struct Lost { u32 guid; u64 at; u32 tries; }; std::vector<Lost> lost; std::vector<std::pair<u32, u32>> tries; u32 given_up, most_turns; u64 waits_since;
-Own wake, sleep_it;
+Own wake, sleep_it, streaming;
 // The game itself puts something to sleep because the player has left: then it is not wanted any more
 TM_FUNC(own_sleep) { if ((u32)c.lr == 0x3D40C8) { const u32 g = (u32)c.r[3]; std::erase_if(lost, [&](const Lost& l) { return l.guid == g; }); std::erase_if(tries, [&](const auto& t) { return t.first == g; }); } sleep_it(c, m); }
 bool place_of(Ppu& c, u8* m, u32 guid, Vec& v) { Call call(c, m); const u32 b = memory() + PLACE; st32(m + b + 0xC, 0); if (!(call(0x34C578, guid, b) & 0xFF)) return false; v = vec(m, b); return true; }
@@ -107,6 +112,22 @@ flown:
     to.y += vehicle ? 1.5f : 0.5f; under_since = 0; rescues++; log("the ground: %s is put back to %.1f %.1f %.1f (%u)", who, to.x, to.y, to.z, rescues); move(c, m, guid, actor, to);
 }
 
+// Is there nothing to stand on where the player waits? Who can't be found is not waited for
+bool nothing_below(Ppu& c, u8* m, Vec& at) {
+    if (!word(m, PHYSICS)) return false; u32 guid; { Call call(c, m); const s32 n = (s32)call(0xEEF68); if (n < 0) return false; const u32 p = call(0xEEEB0, (u32)n); if (!p || !(guid = word(m, p + 0x14))) return false; }
+    if (!place_of(c, m, guid, at)) return false; float h; Vec hit; Call call(c, m); return !below(call, m, { at.x, at.y + 1, at.z }, 1000, guid, hit) && !(ground(call, m, at, h) && at.y > h - 1);
+}
+TM_FUNC(own_streaming) {
+    static const bool as_game = flag("TMX_COUNT_PICTURES") || flag("TMX_SHORT_WAIT"), quick = as_game && getenv("TMX_SHORT_WAIT") && atoi(getenv("TMX_SHORT_WAIT")) > 1, traced = flag("TMX_TRACE_GROUND"); static u64 began, counted, free_since; static u32 pictures; static bool held; static Vec first; const u32 it = (u32)c.r[3], at = it + 8; const u64 now = micros();
+    const u32 n = word(m, at); Vec v{}; const bool nothing = nothing_below(c, m, v); if (!began || !word(m, it + 0xC)) { began = counted = now; pictures = 0; free_since = 0; held = false; first = v; } pictures++;      // +C: the seconds of this wait. The count also goes back to 0 while a player who joined waits for the host
+    if (!as_game) {
+        if (n && now - counted < 33000) st32(m + at, n - 1); else counted = now;      // this picture does not count
+        if (n >= 9 && nothing && far_from(first, v) > 5) { if (!free_since) free_since = now; if (now - free_since < 8000000) { st32(m + at, 9); if (!held && traced) log("the ground: the loading screen stays, nothing is under the player yet"); held = true; } }
+    } else if (quick && n < 10) st32(m + at, 10);
+    if (traced) { u32 t; { Call call(c, m); t = word(m, call(0x2AA830) + 0x18); } const u32 a = word(m, 0x1DBA558) + 0x50000; u32 reads = 0; for (const u32 o : { 0x3C78u, 0x3C74u, 0x3C68u, 0x3C64u }) reads += word(m, a - o); if (pictures < 30 || pictures % 30 == 0) log("the ground: waits for loading: picture %u, %.3f s, count %u, %u wait, %u read, %s", pictures, (double)(now - began) / 1e6, word(m, at), t, reads, nothing ? "NOTHING below" : "ground below"); }
+    streaming(c, m);
+}
+
 TM_FUNC(own_wake) {
     static const bool as_game = flag("TMX_COUNT_PICTURES"), force = flag("TMX_GIVE_UP"), all = force && atoi(getenv("TMX_GIVE_UP")) > 1; static u64 last = micros(), since, forced; const u64 now = micros(); since += std::min<u64>(now - last, 100000); last = now;
     const u32 first = word(m, FIRST), turns = word(m, TURNS); const bool mine = as_game || since >= 33000; if (mine) since = std::min<u64>(since - std::min<u64>(since, 33333), 33333); if (!turns) waits_since = now;
@@ -117,5 +138,5 @@ TM_FUNC(own_wake) {
     look(c, m);
 }
 }
-void ground_ready() { wake.take(0x3D3B28, own_wake); sleep_it.take(0x3D2340, own_sleep); }
+void ground_ready() { wake.take(0x3D3B28, own_wake); sleep_it.take(0x3D2340, own_sleep); streaming.take(0x3680A8, own_streaming); }
 }

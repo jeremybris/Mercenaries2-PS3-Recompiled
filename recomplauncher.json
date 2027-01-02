@@ -8,7 +8,7 @@
       "id": "game",
       "role": "game",
       "label": "Your own disc of Mercenaries 2: World in Flames (BLUS30056)",
-      "help": "A decrypted disc image (.iso), or the folder that holds PS3_GAME. A folder is used where it is.",
+      "help": "A decrypted disc image (.iso or .chd), or the folder that holds PS3_GAME. A folder is used where it is.",
       "formats": [
         {
           "type": "folder"
@@ -16,7 +16,8 @@
         {
           "type": "file",
           "extensions": [
-            "iso"
+            "iso",
+            "chd"
           ]
         }
       ],
@@ -42,6 +43,18 @@
           "type": "folder"
         }
       ]
+    },
+    {
+      "id": "hdd",
+      "role": "other",
+      "label": "RPCS3's hard disk (dev_hdd0)",
+      "help": "The folder dev_hdd0 of your RPCS3. Updates, DLC and licences that RPCS3 has for this game are taken from it, as from the folder \"updates or DLC\". It is only read. Left empty, that of your RPCS3 is used if it has something for the game.",
+      "formats": [
+        {
+          "type": "folder"
+        }
+      ],
+      "optional": true
     }
   ],
   "prepare": {
@@ -52,6 +65,7 @@
       "--prepare",
       "--game={input:game}",
       "--decrypt={input:decrypt}",
+      "--hdd={input:hdd}",
       "--data",
       "{data}"
     ],

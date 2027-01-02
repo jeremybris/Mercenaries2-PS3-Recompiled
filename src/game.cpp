@@ -14,6 +14,7 @@ void menu_flip(u8* m); void menu_ready(); void rate_ready(); void rate_changed(u
 static Own sound_tells; static void own_sound_tells(Ppu& c, u8* m) { if ((u32)c.r[4]) return sound_tells(c, m); static bool told; if (!told) { told = true; log("the sound library tells nobody %u about voice %u: left out (said once)", (u32)c.r[5], (u32)c.r[3]); } }
 [[maybe_unused]] static const bool on = [] {
     // game.in_match = [](u32 port) { return false; };
+    quick_ways = QUICK_SPU_REST | QUICK_SPU(3);      // on land a picture waits for SPU 3 alone: it makes the draw commands (18_module_EBCC00), the others mostly look for work (1 January 2027: 15.3 ms a picture, 15.9 without)
     game.standard = mercs2::standard; own_rate = 60; game.code_ready = [] { sound_tells.take(0x6475C0, own_sound_tells); menu_ready(); rate_ready(); shakes_ready(); ground_ready(); shape_ready(); split::ready(); online::ready(); }; game.file = [](const std::string& guest, std::wstring&) { split::file(guest); }; game.rate_changed = rate_changed; no_pointer_in_fullscreen = true; gpu::scene_tone = true;      /* the scene is a picture with floats, one last draw makes 8 bits of it */ game.flip = menu_flip;      // the game draws up to 60 pictures a second by itself and measures their time
     return true;
 }();

@@ -5,7 +5,7 @@ title = Mercenaries 2: World in Flames
 title_id = BLUS30056
 program = Mercenaries 2
 short_name = Mercenaries2PS3
-version = 0.1.7
+version = 0.1.8
 icon = icon/game.ico
 edition = the North American edition
 edition_short = North American edition
@@ -26,6 +26,7 @@ hooks = hooks.txt
 
 [spu]
 images = images.txt                              ; the jobs and the two schedulers of the game's own SPU job system
+sizes = sizes.json                              ; how large the numbers of the SPU programs are (recorded, kit/tools/spu/sizes.py): for speed only
 
 [system]
 version = 04.93

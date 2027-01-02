@@ -10,9 +10,9 @@ The port's own code, art and icon ........ GPL-3.0                              
 with one more permission for DLSS, XeSS and FSR                                         GPL-3.0-additional-permission.txt
 
 The source code of this version, which you may use, change and pass on under that licence:
-  the port ............................... https://github.com/jeremybris/Mercenaries2-PS3-Recompiled (tag v0.1.7)
+  the port ............................... https://github.com/jeremybris/Mercenaries2-PS3-Recompiled (tag v0.1.8)
   the toolkit it is built with ........... https://github.com/jeremybris/ps3-porting-playbook
-                                           at commit a27859f3702d8cc54d8e1ba70e28804a100692b2
+                                           at commit 37ec4f3c4bab7b88e52e693fdf8ffeaa2824ec1e
                                            Copyright (C) 2026 Simon3Sarkis and contributors
 
 The setup window, the pause menu, the mouse pointer and the performance overlay come
@@ -25,8 +25,9 @@ from our other PC ports (rexglue SDK) and were changed for these ports:
 
 Inside the programs:
   Dear ImGui 1.92.5 ...................... MIT, Copyright (c) 2014-2025 Omar Cornut     imgui.txt
-  AMD FidelityFX FSR 3 (not used yet) .... MIT, Copyright (c) Advanced Micro Devices     AMD-FSR3.txt
+  AMD FidelityFX FSR 3 (upscaler) ........ MIT, Copyright (c) Advanced Micro Devices     AMD-FSR3.txt
   SDL 3.5.0 (controllers) ................ zlib, Copyright (c) 1997-2026 Sam Lantinga   SDL3.txt
+  libchdr (disc images packed as .chd) .. BSD 3-Clause, Romain Tisserand, Aaron Giles   libchdr.txt
   Cratemark (font of the titles) ......... made from Anton; SIL Open Font License 1.1    title-font.txt
   The icon ............................... drawn for this port by an AI (Claude), GPL-3.0      GPL-3.0.txt
   Inter (font of the texts) .............. SIL Open Font License 1.1, Copyright (c) 2016
